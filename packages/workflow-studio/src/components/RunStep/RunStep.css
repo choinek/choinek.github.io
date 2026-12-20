@@ -1,0 +1,10 @@
+.ws-step { display: flex; gap: var(--space-3); box-sizing: border-box; padding: var(--space-3); border: 1px solid transparent; border-radius: var(--radius-lg); color: var(--muted-foreground); }
+.ws-step-num { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--muted); color: var(--muted-foreground); font-family: var(--font-mono); font-size: 11px; }
+.ws-step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ws-step-verb { display: flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.ws-step-title { font-family: var(--font-mono); }
+.ws-step.is-done { background: var(--card); color: var(--card-foreground); }
+.ws-step.is-done .ws-step-num { background: var(--primary); color: var(--primary-foreground); }
+.ws-step.is-running { border-color: var(--signal); background: color-mix(in oklab, var(--signal) 18%, var(--card)); color: var(--signal-ink); }
+.ws-step.is-running .ws-step-num { background: var(--signal); color: var(--signal-foreground); }
+.ws-step.is-running .ws-step-verb { color: var(--signal-ink); }

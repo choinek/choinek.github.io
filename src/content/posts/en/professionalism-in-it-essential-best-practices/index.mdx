@@ -1,0 +1,85 @@
+---
+title: "Professionalism in IT: Few Essential Best Practices"
+description: "A few rules that matter in IT as much as technical skills: tidy files, emails, personal data, spreadsheets and security."
+date: 2025-04-03
+section: tech
+tags: [it]
+redirectFrom:
+  - /blog/2025/04/03/2025/professionalism-in-it-essential-best-practices/
+---
+
+In the IT industry, professionalism shows not only in technical skills, but also in how you organise your work, how you communicate and how you look after the quality of documentation. Here are a few key rules worth applying every day.
+
+## Why does this matter?
+
+A professional approach to work in IT translates directly into:
+
+- **Team efficiency** - well-organised files and documents save the whole team time
+- **Credibility** - consistent and readable materials build trust with clients and colleagues
+- **Security** - proper data management protects against leaks and breaches
+- **Scalability** - standards make onboarding new team members easier
+
+The rules below were collected from experience across different projects and teams. Each of them has a concrete practical justification.
+
+
+## General rules
+
+| Rule | Description | Positive example | Negative example | Consequences of not following it |
+|--------|------|-------------------|-------------------|--------------------------------|
+| **Document consistency** | Keeping spacing, formatting and style uniform, especially in presentations and templates | A technical report with uniform formatting, where all headings of the same level have an identical style and the spacing between sections is equal; a company template used consistently | A client presentation where every slide uses a different font, the layout of elements is random, and some headings are centred while others are left-aligned | Readers focus on the chaotic form instead of the content; documents are hard to interpret; longer editing time when collaborating |
+| **Presentation consistency** | Keeping a consistent look and style throughout the whole presentation | A presentation with a thesis, where every slide has a similar structure, consistent colours and graphic layout, and the transitions between slides build a logical narrative | Slides made by different people without agreeing on a format: different bullet styles, different colour palettes, mixed fonts and different levels of formality in the language | The audience remembers the visual chaos instead of the message; the presentation looks like it was prepared at the last minute; the message loses credibility |
+| **Version control** | Using version numbers instead of vague names | Project documentation with names like `Specyfikacja_API_v1.2.docx`, `Specyfikacja_API_v1.3.docx`, with the date in the file comment and in the document header | Files named `nowa_specyfikacja.docx`, `najnowsza_specyfikacja.docx`, `finalna_wersja.docx`, `poprawiona_finalna_wersja.docx` with no dates or version numbers | Important changes get overwritten; the document history is hard to follow; the team works on outdated versions |
+| **Document readability** | Keeping a clean structure without unnecessary decoration | Technical documentation with a clear heading hierarchy, adequate text contrast, precise diagrams and a uniform style | A report containing random clip art, five different fonts, unnecessary coloured backgrounds and text effects that make it hard to read | Key information goes unnoticed; higher risk of misinterpreting data; an unprofessional image of the company |
+| **File compression** | Compressing large documents before sending them by email | Sending a ZIP archive containing optimised presentation images (3MB instead of 20MB) with a note about the contents in the body of the email | Sending a PowerPoint presentation with uncompressed high-resolution photos (25MB) to 15 recipients, clogging their mailboxes | Recipients' mailboxes overflow; problems delivering the message; longer transfer time; higher data storage costs |
+| **Preparation** | Testing equipment and materials before presentations | Checking the projector, sound and internet connection before the presentation, and testing all interactive elements of the presentation | Discovering during the presentation that the file is 0 bytes and nobody even opened it once to check whether it works; having to improvise the whole talk | Loss of credibility; wasted time for the attendees; ineffective delivery of information; stress for the presenter; being seen as unprepared |
+| **Professional appearance** | Consciously adjusting your appearance to the context of the meeting | A well-kept, tidy appearance for a meeting, suited to the role and context, showing respect for the other person | Turning up to an important meeting in clearly inappropriate clothes, scruffy or too casual | People, unfortunately, pay a lot of attention to appearance and can pigeonhole someone on that basis before the first words are spoken; however, you shouldn't overdo the formality, because it can create unnecessary distance (unless that is exactly what we want) |
+
+## File management
+
+| Practice | Description | Positive example | Negative example | Consequences of not following it |
+|----------|------|-------------------|-------------------|--------------------------------|
+| **Naming conventions** | Avoiding emoji and creating logical file structures using lowercase letters | Project folder structure: `projekty/analiza_danych/2024/faza1/dokumentacja/specyfikacja_techniczna_v2.1.pdf` | The file `📊✨Raport_FINALNY😊.xlsx` placed directly in the Documents folder with no structure, with mixed upper and lower case | Search problems; difficulty identifying the latest versions; information chaos; problems with version control systems; problems when moving between operating systems (Linux is case-sensitive) |
+| **Special characters** | Avoiding diacritics, spaces and special characters in file names | `raport_kwartalny_sprzedazy_2024Q2.pdf` with underscores instead of spaces and no Polish characters | `Raport Sprzedaży Kwartalnej (2024) - Wersja Końcowa!.pdf` with spaces, special characters and Polish letters | Compatibility problems between systems; errors during cloud synchronisation; problems with file links in CI/CD systems |
+| **Organisation** | Creating dedicated folders for temporary files | Having a `temp` folder inside the Documents directory with subfolders per project, cleaned regularly after tasks are finished | A desktop cluttered with 50+ files with no organisation, names like `obraz1.jpg`, `skan.pdf` with no context | Lost productivity; longer search time; accidentally deleting important files; being unable to identify a file's context |
+| **File formats** | Using standard formats to ensure compatibility | Sharing documentation as PDF (for final documents), DOCX (for editable documents), XLSX (for data), and JPG/PNG (for graphics) | Sending a document in the native format of specialised software the recipient doesn't have, or in old versions (e.g. DOC instead of DOCX) | Recipients can't read the documents; lost formatting; extra software purchase costs; communication delays; version compatibility problems |
+
+## Email etiquette
+
+| Practice | Description | Positive example | Negative example | Consequences of not following it |
+|----------|------|-------------------|-------------------|--------------------------------|
+| **Responsiveness** | Replying in good time and acknowledging receipt of messages | "Thank you for the request. I've received the task and will deal with it by Thursday. I'll let you know about progress or if any complications come up." | A reply after a week with a substantive solution, when someone else has already done it because of the lack of feedback; both sides lost time | The sender may not know we got the email; work done twice; inefficient use of resources; no coordination of actions |
+| **Group communication** | Using "Reply all" when it is appropriate | Replying to a team email about a changed meeting date using "Reply all", so that everyone knows about your availability | Replying only to the sender when the information matters to the whole team, forcing it to be sent out again | Incomplete communication; misinformation in the team; need for additional explanations; poor coordination of actions |
+| **Professional style** | Clear subject lines and proper formatting | Subject: "Project Alpha: Database migration plan - Review requested by 10.05" with a properly formatted body, split into paragraphs, and a signature | Subject: "Hi" with a single block of text with no formatting, with typos and no contact information | Recipients skip the message; hard to find in the future; unreadable content; seen as spam |
+
+## Protecting personal data
+
+| Practice | Description | Positive example | Negative example | Consequences of not following it |
+|----------|------|-------------------|-------------------|--------------------------------|
+| **Sharing files** | Sharing sensitive data only with specific people | Using Microsoft Teams to share sensitive documents with specific people, with access set to expire | Putting documents containing personal data behind a publicly accessible link with no protection | GDPR breach; potential financial penalties; loss of trust; identity theft; legal liability |
+| **Secure sharing** | Using appropriate privacy settings in cloud services | Sharing a document in Google Drive with the setting "Access only for specified users" and further sharing disabled | Sending a document through an insecure platform or with a public "anyone with the link" link | Unauthorised access to confidential information; data spreading beyond the intended recipients; no control over copies of the document |
+| **Data security** | Never transmitting or showing personal data during presentations | Completely closing all windows containing sensitive data before starting screen sharing, using test data instead of real data | Accidentally showing a client's credit card details during a live demo because the window was left open in the background | Privacy breach; loss of trust; possible legal consequences; data leak; risk of abuse |
+| **Storage limits** | Avoiding storing personal data on private devices | Using encrypted company systems with access control to store staff information | Keeping a spreadsheet with employees' personal data on a private laptop without encryption | No control over the data; risk of losing a device with the data on it; breach of company policy; legal consequences |
+
+## Spreadsheet best practices
+
+| Practice | Description | Positive example | Negative example | Consequences of not following it |
+|----------|------|-------------------|-------------------|--------------------------------|
+| **Data formatting** | Using appropriate data types and formatting | Setting price columns to the currency format (1,250.00 PLN) with proper summing functions | Entering text values in a cell like "We'll settle this later" instead of numbers, which destroys the whole functionality of the spreadsheet | Unable to run analysis; calculation errors; need for manual data processing; incorrect financial reporting |
+| **Formula consistency** | Ensuring formulas and calculations are consistent | Using SUM formulas with range references that update automatically when new data is added | Adding numbers by hand and forgetting to update the total after the input data changes | Wrong results; inconsistent data; hard to trace the source of errors; making decisions based on incorrect information |
+| **Functionality first** | Prioritising functionality over visual layout | Structuring data as a proper table, which allows filtering and creating pivot tables | Creating a visually attractive but functionally limited report that can't be analysed | Manual processing needed after every change; no way to analyse more deeply; inefficient use of the tool; increased workload |
+
+## Security and privacy
+
+| Practice | Description | Positive example | Negative example | Consequences of not following it |
+|----------|------|-------------------|-------------------|--------------------------------|
+| **Password management** | Never reusing passwords across different platforms | Using a password manager to generate and store unique credentials for every service, with strong, random passwords | Using "CompanyName2024!" as the password for every work-related account | Multiple accounts compromised after one password leaks; unauthorised access to systems; theft of company data; security breach |
+| **Account privacy management** | Regularly auditing the information shared publicly and deleting unneeded accounts | Sharing the minimum of information about yourself online; regularly reviewing and deleting unused accounts; using a password manager to keep track of the accounts you have | Having dozens of unused and forgotten accounts on various sites with the same credentials; sharing an excessive amount of personal data | Leak of confidential information; exposure to social engineering attacks; accumulation of personal data in many places; increased risk of identity theft |
+| **Document security** | Using passwords and encryption for important documents | Password-protecting a file containing salary information before sending it to the HR department | Sending an unencrypted spreadsheet with employees' PESEL numbers over insecure email | Unauthorised access to confidential information; breach of data protection regulations; identity theft; the company's legal liability |
+
+## Additional topics
+
+| Topic | Description | Positive example | Negative example | Consequences of not following it |
+|-------------|------|-------------------|-------------------|--------------------------------|
+| **Verifying what we send 2x** | Checking materials before and after sending, especially on important matters | Testing a link before sending, and then checking it "with a cold eye" after sending to make sure it's correct; clicking your own link to see whether it works | Sending a broken link to a whole department, causing confusion and wasting the time of 20 people, when a quick check would have avoided the problem | Wasted time for many people; need to send corrections; loss of a professional image; undermined competence |
+| **Problem-solving mindset** | Trying to solve problems on your own | Taking a close look at the incorrect link and noticing that a piece of text got stuck onto it, which just needs removing | Immediately bouncing the email to everyone saying the link is wrong, instead of trying to find and fix the problem | Unnecessary burden on the whole team; distracting other employees; creating a culture of dependence; a lost chance for independent growth |
+| **Professional tools** | Using the right tools for your domain / specialisation <br/> - text documents - Word with version tracking <br /> | Using Git for code version control with sensible commit messages and a proper branch structure | Creating many copies of files with names like "index_v1.html", "index_v2.html", "index_final.html" on a shared network drive | Code conflicts; difficulty tracking changes; integration problems; being unable to determine the current version; longer deployment time |

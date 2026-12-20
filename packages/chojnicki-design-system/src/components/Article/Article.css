@@ -1,0 +1,11 @@
+.sg-article-head { max-width: 68ch; margin-bottom: var(--space-8); }
+.sg-article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); }
+.sg-article-head .sg-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
+/* Layout from the Article README: article column plus a 240px column for the table of contents above ~1000px. */
+.sg-article-layout { padding: var(--space-12) var(--space-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8) var(--space-12); align-items: start; }
+@media (min-width: 1000px) {
+  .sg-article-layout { grid-template-columns: minmax(0, 1fr) 240px; }
+  .sg-article-layout > .sg-toc { position: sticky; top: var(--space-8); }
+}
+/* Added: a middle dot between the meta items, as on the post cards. Not on small screens, where the items wrap and a line would start with a dot. */
+@media (min-width: 641px) { .sg-article-head .sg-meta > * + *::before { content: "·"; margin-right: var(--space-4); } }

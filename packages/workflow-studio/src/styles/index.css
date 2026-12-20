@@ -1,0 +1,22 @@
+/* Workflow Studio: everything in one import. Order matters: tokens, theme, then components. */
+@import './tokens.css';
+@import './theme.css';
+@import '../components/Icon/Icon.css';
+@import '../components/Button/Button.css';
+@import '../components/SegmentedControl/SegmentedControl.css';
+@import '../components/RunStatus/RunStatus.css';
+@import '../components/ElementCard/ElementCard.css';
+@import '../components/WorkflowNode/WorkflowNode.css';
+@import '../components/Edge/Edge.css';
+@import '../components/OrchestratorHub/OrchestratorHub.css';
+@import '../components/RunStep/RunStep.css';
+@import '../components/Canvas/Canvas.css';
+@import '../components/Menu/Menu.css';
+@import '../components/TableOfContents/TableOfContents.css';
+@import '../components/ArticleHeader/ArticleHeader.css';
+@import '../components/Prose/Prose.css';
+@import '../components/Figure/Figure.css';
+@import '../components/SocialLinks/SocialLinks.css';
+@import '../components/AuthorBox/AuthorBox.css';
+@import '../components/SocialBox/SocialBox.css';
+@import '../components/Footer/Footer.css';

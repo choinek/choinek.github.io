@@ -1,0 +1,4 @@
+/* Optional page-level base. Import only on pages fully owned by the design system. */
+body { margin: 0; font-family: var(--font-sans); background: var(--background); color: var(--foreground); }
+.ws-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }
+.ws-col { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }

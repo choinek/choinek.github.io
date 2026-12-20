@@ -1,0 +1,7 @@
+/* Tooltip: rules moved unchanged from bundle.css (the focus ring comes from the shared focus-visible list, split out here). */
+.sg-tip { position: relative; display: inline-block; }
+.sg-tip-trigger { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline dotted var(--accent); text-underline-offset: 4px; cursor: help; }
+.sg-tip [role="tooltip"] { box-shadow: var(--shadow-raised); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 260px; padding: var(--space-2) var(--space-3); background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-md); font: 400 14px/1.5 var(--font-sans); visibility: hidden; z-index: 5; }
+.sg-tip:hover [role="tooltip"], .sg-tip:focus-within [role="tooltip"] { visibility: visible; }
+.sg-tip[data-dismissed="true"] [role="tooltip"] { visibility: hidden; }
+.sg-tip-trigger:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }

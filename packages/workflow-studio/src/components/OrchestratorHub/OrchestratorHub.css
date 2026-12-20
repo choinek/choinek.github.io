@@ -1,0 +1,15 @@
+.ws-hub { display: block; overflow: visible; }
+.ws-hub.is-live { filter: var(--hub-done-filter); }
+.ws-hub-dots { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 0.1 5; stroke-linecap: round; }
+.ws-hub-seg > path { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+.ws-hub-seg { color: var(--muted-foreground); }
+.ws-hub-seg.is-done > path { fill: color-mix(in oklab, var(--primary) 22%, var(--card)); stroke: var(--primary); }
+.ws-hub-seg.is-done { color: var(--primary); }
+.ws-hub-seg.is-running > path { fill: color-mix(in oklab, var(--signal) 50%, var(--card)); stroke: var(--signal); }
+.ws-hub-seg.is-running { color: var(--foreground); }
+.ws-hub-arc { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; }
+.ws-hub-core { fill: var(--background); stroke: var(--border); }
+.ws-hub-logo { fill: var(--primary); }
+.ws-hub-logo-ico { color: var(--primary-foreground); }
+.ws-hub-label { fill: var(--foreground); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-anchor: middle; }
+.ws-hub-count { fill: var(--muted-foreground); font-family: var(--font-mono); font-size: 10px; text-anchor: middle; }

@@ -1,0 +1,157 @@
+/* Workflow Studio — generated from tokens.json */
+:root, [data-theme="neon"] {
+  --background: oklch(0.19 0.028 295); /* App ground: top bar, side panels and the base layer of the canvas. */
+  --foreground: oklch(0.96 0.015 115); /* Primary text and icons on background, card, secondary, muted and accent. */
+  --card: oklch(0.245 0.028 295); /* Raised surface: element cards in the palette, panels. */
+  --card-foreground: oklch(0.96 0.015 115); /* Text on card. */
+  --popover: oklch(0.245 0.028 295); /* Menus, dropdowns and tooltips. */
+  --popover-foreground: oklch(0.96 0.015 115); /* Text on popover. */
+  --primary: oklch(0.93 0.21 118); /* Lime. Completed work and the one primary action (Run), plus the selected toggle. Never decoration. */
+  --primary-foreground: oklch(0.21 0.04 295); /* Text and icons on primary. */
+  --secondary: oklch(0.29 0.03 295); /* Secondary buttons (Step, Loop, reset) and segmented-control tracks. */
+  --secondary-foreground: oklch(0.94 0.015 115); /* Text on secondary. */
+  --muted: oklch(0.285 0.03 295); /* Quiet fills: detail chips inside nodes, step-number discs. */
+  --muted-foreground: oklch(0.72 0.035 295); /* Secondary text on background, card and muted: descriptions, node kind labels, counters. */
+  --accent: oklch(0.31 0.035 295); /* Hover and active fill for list rows and ghost buttons. */
+  --accent-foreground: oklch(0.96 0.015 115); /* Text on accent. */
+  --signal: oklch(0.72 0.19 295); /* Electric violet. A request in flight: the running node's ring and glow, the travelling packet. */
+  --signal-foreground: oklch(0.2 0.05 295); /* Text and icons on signal fills. */
+  --signal-ink: oklch(0.96 0.015 115); /* Signal-state text set on dark surfaces (background, card) where signal itself is the accent beside it. */
+  --destructive: oklch(0.7 0.19 20); /* Errors and destructive actions; text on background and card. Always pair with a word or icon. */
+  --border: oklch(0.35 0.035 295); /* Hairlines round cards, nodes and panels. About 1.6:1 on background (source value kept): decorative separation only, never the sole edge of a control. */
+  --input: oklch(0.35 0.035 295); /* Border of inputs and selects. Same value and same low contrast as border (source value kept). */
+  --ring: oklch(0.93 0.21 118 / 60%); /* Focus ring: lime at 60%, on every surface. */
+  --grid-dot: oklch(0.38 0.04 295); /* Dots of the canvas grid, over canvas-bg. */
+  --logo-fg: oklch(0.2 0.04 295); /* Glyph on the logo disc (logo-bg gradient). */
+  --pill-bg: oklch(0.93 0.21 118); /* Fill of the label pill riding an edge. */
+  --pill-fg: oklch(0.2 0.04 295); /* Text on pill-bg. */
+  --packet-stroke: oklch(0.2 0.04 295); /* Outline of the packet travelling along an edge, to lift it off the line. */
+  --edge-idle-a: oklch(0.46 0.05 295); /* Idle edge gradient, start (source end). */
+  --edge-idle-b: oklch(0.6 0.06 295); /* Idle edge gradient, end (target end). */
+  --edge-selected-a: oklch(0.93 0.21 118); /* Selected edge, start. Solid lime: same value as the end. */
+  --edge-selected-b: oklch(0.93 0.21 118); /* Selected edge, end. */
+  --edge-done-a: oklch(0.62 0.16 295); /* Completed edge gradient, start: violet. */
+  --edge-done-b: oklch(0.86 0.18 118); /* Completed edge gradient, end: lime. Pair with edge-glow-done. */
+  --edge-active-a: oklch(0.74 0.2 295); /* Active (in-flight) edge gradient, start: bright violet. */
+  --edge-active-b: oklch(0.95 0.21 118); /* Active edge gradient, end: bright lime. Pair with edge-glow-active. */
+  --edge-rework: oklch(0.75 0.19 350); /* Rework edge: a step sent back. Pink, solid; label it with the rework pill. */
+  --edge-rework-pill-bg: oklch(0.3 0.07 350); /* Fill of the label pill on a rework edge. */
+  --edge-rework-pill-fg: oklch(0.88 0.1 350); /* Text on edge-rework-pill-bg. */
+  --node-shadow: 0 12px 28px -14px oklch(0.05 0.03 295 / 90%); /* Resting shadow under every node on the canvas. */
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap inside chips. Estimated from the screenshot. */
+  --space-2: 8px; /* Gap between toolbar controls. Estimated from the screenshot. */
+  --space-3: 12px; /* Padding inside nodes and element cards; gap between palette cards. Estimated from the screenshot. */
+  --space-4: 16px; /* Panel padding. Estimated from the screenshot. */
+  --space-6: 24px; /* Gap between run plan steps; the canvas grid pitch. Estimated from the screenshot. */
+  --radius-sm: 8px; /* Detail chips inside nodes, icon tiles. Estimated from the screenshot. */
+  --radius-md: 10px; /* Buttons, selects, segmented controls. Estimated from the screenshot. */
+  --radius-lg: 14px; /* Nodes and element cards. Estimated from the screenshot. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-heading: 600 15px/20px var(--font-sans); /* App name, panel headings. Size estimated from the screenshot. */
+  --text-label: 500 15px/20px var(--font-sans); /* Button labels and element names in the palette. Size estimated from the screenshot. */
+  --text-body: 400 14px/20px var(--font-sans); /* Descriptions and helper text, usually in muted-foreground. Size estimated from the screenshot. */
+  --text-node-title: 600 13px/16px var(--font-sans); /* Name of a node on the canvas. Size estimated from the screenshot. */
+  --text-overline: 500 10px/12px var(--font-sans); /* Node kind under the node title; set in capitals, muted-foreground. Size estimated from the screenshot. */
+  --text-article-title: 700 32px/38px var(--font-sans); /* Article title in ArticleHeader and h1 in Prose. Chosen for long-form pages; not from the product source. */
+  --text-article-h2: 600 22px/28px var(--font-sans); /* Section heading (h2) in Prose. Chosen for long-form pages; not from the product source. */
+  --text-article-h3: 600 17px/24px var(--font-sans); /* Sub-heading (h3) in Prose. Chosen for long-form pages; not from the product source. */
+  --text-article-lead: 400 18px/28px var(--font-sans); /* Lead paragraph under the article title, in muted-foreground. Chosen for long-form pages; not from the product source. */
+  --text-article-body: 400 16px/26px var(--font-sans); /* Paragraphs and lists in Prose, in foreground on background or card. Chosen for long-form pages; not from the product source. */
+  --text-caption: 400 13px/18px var(--font-sans); /* Figure captions and small print, in muted-foreground. Chosen for long-form pages; not from the product source. */
+  --text-mono: 400 13px/20px var(--font-mono); /* Run plan steps, counters (0/15), speed values. Size estimated from the screenshot. */
+  --text-mono-sm: 400 11px/16px var(--font-mono); /* Detail chip inside a node: endpoints, queries, conditions. Size estimated from the screenshot. */
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.node-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.article-title {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.article-h2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.article-h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.article-lead {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.article-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

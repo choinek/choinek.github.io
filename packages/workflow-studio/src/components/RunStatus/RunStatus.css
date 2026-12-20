@@ -1,0 +1,8 @@
+.ws-status { display: inline-flex; align-items: center; gap: var(--space-3); }
+.ws-status-ring { position: relative; width: 40px; height: 40px; flex: none; }
+.ws-status-ring svg { display: block; transform: rotate(-90deg); }
+.ws-status-track { fill: none; stroke: var(--muted); }
+.ws-status-arc { fill: none; stroke: var(--signal); stroke-linecap: round; }
+.ws-status-arc.is-done { stroke: var(--primary); }
+.ws-status-count { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--foreground); }
+.ws-status-sub { color: var(--muted-foreground); font-family: var(--font-mono); }

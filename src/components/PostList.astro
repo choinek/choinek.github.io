@@ -1,0 +1,22 @@
+---
+import { PostGrid, type PostCardProps } from 'chojnicki-design-system';
+import { postUrl, readingMinutes, type Post } from '../lib/posts';
+import { UI, formatDate } from '../i18n';
+import type { Locale } from '../site';
+
+interface Props { posts: Post[]; lang: Locale; headingLevel?: 2 | 3 }
+const { posts, lang, headingLevel = 2 } = Astro.props;
+const t = UI[lang];
+const cards: PostCardProps[] = posts.map((p) => ({
+  section: p.data.section,
+  label: t.sections[p.data.section],
+  title: p.data.title,
+  href: postUrl(p),
+  excerpt: p.data.description,
+  date: p.data.date.toISOString().slice(0, 10),
+  dateLabel: formatDate(p.data.date, lang),
+  readingTime: t.minRead(readingMinutes(p.body)),
+  headingLevel,
+}));
+---
+<PostGrid posts={cards} />

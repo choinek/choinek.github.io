@@ -1,0 +1,44 @@
+{
+  "name": "choinek-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.10.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "pnpm build:packages && astro dev",
+    "start": "pnpm dev",
+    "build:packages": "pnpm -r --filter \"./packages/*\" build",
+    "build": "pnpm build:packages && astro check && astro build",
+    "preview": "astro preview",
+    "test": "pnpm -r --filter \"./packages/*\" test",
+    "check:site": "node scripts/check-site.mjs",
+    "check": "pnpm -r --filter \"./packages/*\" typecheck && pnpm test && pnpm build && pnpm check:site"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "chojnicki-design-system": "workspace:*",
+    "@choinek/workflow-studio": "workspace:*",
+    "astro": "^7.4.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "pagefind": "^1.6.0",
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

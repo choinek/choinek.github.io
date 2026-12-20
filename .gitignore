@@ -1,0 +1,18 @@
+# Dependencies
+node_modules
+
+# Build output
+/dist
+/.astro
+
+# Original design-system exports: local reference only. The packages in packages/ are the source of truth.
+/design-source
+
+# Misc
+.DS_Store
+.idea
+.env*.local
+*.log
+
+# Component catalogue (pnpm catalogue in the design-system package)
+/packages/*/catalogue

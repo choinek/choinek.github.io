@@ -1,0 +1,13 @@
+.sg-side { display: grid; gap: var(--space-8); max-width: 300px; }
+.sg-side section + section { border-top: 1px solid var(--line); padding-top: var(--space-6); }
+.sg-side h2 { font: 500 12px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 var(--space-3); }
+.sg-side p { font: 400 15px/1.6 var(--font-sans); color: var(--ink-muted); margin: 0 0 var(--space-3); }
+.sg-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.sg-side ul a { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; color: var(--ink); text-decoration: none; font: 400 15px/1.4 var(--font-sans); }
+.sg-side ul a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.sg-side .sg-tile { width: 36px; height: 36px; border-radius: var(--radius-md); flex-shrink: 0; }
+.sg-side .sg-tile svg { width: 18px; height: 18px; }
+.sg-author { display: flex; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
+.sg-author img { width: 48px; height: 48px; border-radius: 50%; box-shadow: var(--shadow-edge); }
+.sg-author strong { font: 400 16px/1.3 var(--font-display); color: var(--ink); display: block; }
+.sg-side a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }

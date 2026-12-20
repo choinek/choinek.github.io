@@ -1,0 +1,2 @@
+/* CardGrid: equal-height cards, as many columns as fit. */
+.sg-card-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }

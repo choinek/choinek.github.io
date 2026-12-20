@@ -1,0 +1,6 @@
+.sg-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-3); }
+.sg-gallery a { display: block; border-radius: var(--radius-lg); text-decoration: none; color: var(--ink-muted); }
+.sg-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+.sg-gallery a:hover img { outline: 1px solid var(--accent-fill); outline-offset: 2px; }
+.sg-gallery a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.sg-gallery span { display: block; font: 400 14px/1.5 var(--font-sans); margin-top: var(--space-2); }

@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Excel Family Budget Tables</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            margin: 0;
+            padding: 50px 24px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 60px 0 24px 0;
+            color: #1d1d1f;
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 40px 0 16px 0;
+            color: #1d1d1f;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 24px 0 12px 0;
+            color: #424245;
+        }
+
+        .card {
+            background: #fbfbfd;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e5e5e7;
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: #d2d2d7;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #006cff;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .table-example {
+            background: #ffffff;
+            border: 1px solid #d2d2d7;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f5f5f7;
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e5e7;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e5e7;
+        }
+
+        .formula {
+            background: #1d1d1f;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 14px;
+            display: inline-block;
+            margin: 8px 0;
+            position: relative;
+            cursor: pointer;
+            user-select: all;
+        }
+
+        .formula:hover::after {
+            content: "Kliknij aby skopiować";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #424245;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+
+        .copy-btn {
+            background: #006cff;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #0056d6;
+        }
+
+        .tip {
+            background: #f0fff4;
+            border-left: 4px solid #30d158;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning {
+            background: #fff8f0;
+            border-left: 4px solid #ff9500;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info {
+            background: #f0f9ff;
+            border-left: 4px solid #006cff;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+
+        .color-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .green { background: #30d158; }
+        .red { background: #ff3b30; }
+        .orange { background: #ff9500; }
+
+        @media (max-width: 768px) {
+            body { padding: 24px; }
+            h1 { font-size: 36px; }
+            h2 { font-size: 24px; }
+            .card { padding: 20px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tutorial: Tabele Budżetu Rodzinnego w Excel</h1>
+
+        <h2>Wprowadzenie</h2>
+        <div class="card">
+            <p>Ten tutorial pokaże jak stworzyć dwie powiązane tabele w Excel do zarządzania kosztami dzieci i transferami między rodzicami. System automatycznie obliczy rozliczenia.</p>
+        </div>
+
+    <script>
+        // Dodaj funkcjonalność kopiowania formuł
+        document.addEventListener('DOMContentLoaded', function() {
+            const formulas = document.querySelectorAll('.formula');
+            
+            formulas.forEach(formula => {
+                formula.addEventListener('click', function() {
+                    const text = this.textContent;
+                    navigator.clipboard.writeText(text).then(function() {
+                        // Pokaż komunikat o skopiowaniu
+                        const originalText = formula.textContent;
+                        formula.textContent = '✓ Skopiowano!';
+                        formula.style.background = '#30d158';
+                        
+                        setTimeout(() => {
+                            formula.textContent = originalText;
+                            formula.style.background = '#1d1d1f';
+                        }, 1000);
+                    }).catch(function(err) {
+                        console.error('Błąd kopiowania: ', err);
+                    });
+                });
+            });
+        });
+    </script>
+
+        <h2>Tabela 1: Koszty Dzieci</h2>
+
+        <div class="card">
+            <h3><span class="step-number">1</span>Przygotowanie struktury tabeli</h3>
+            <p>Utwórz nową tabelę z następującymi kolumnami:</p>
+            
+            <div class="table-example">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>A: Data</th>
+                            <th>B: Typ</th>
+                            <th>C: Opis</th>
+                            <th>D: Kwota</th>
+                            <th>E: Osoba płacąca</th>
+                            <th>F: Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01.01.2025</td>
+                            <td>Trening</td>
+                            <td>Basen - Dziecko1</td>
+                            <td>150</td>
+                            <td>Dorosła2 wstępnie opłaciła</td>
+                            <td><span class="color-indicator red"></span>Nierozliczone</td>
+                        </tr>
+                        <tr>
+                            <td>05.01.2025</td>
+                            <td>Szkoła</td>
+                            <td>Podręczniki</td>
+                            <td>200</td>
+                            <td>Dorosły1 od razu opłacił</td>
+                            <td><span class="color-indicator green"></span>Rozliczone</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Krok 1a: Tworzenie listy rozwijanej dla kolumny "Typ"</h4>
+            <ol>
+                <li>Zaznacz komórki w kolumnie B (od B2 w dół)</li>
+                <li>Przejdź do zakładki <strong>Dane</strong> → <strong>Sprawdzanie poprawności danych</strong></li>
+                <li>W polu "Zezwalaj na" wybierz <strong>Lista</strong></li>
+                <li>W polu "Źródło" wpisz: <span class="formula">trening;okoliczności;lekarze;szkoły;przedszkola;wakacje;inne</span></li>
+                <li>Kliknij OK</li>
+            </ol>
+
+            <h4>Krok 1b: Lista rozwijana dla "Osoba płacąca"</h4>
+            <ol>
+                <li>Zaznacz komórki w kolumnie E</li>
+                <li>Dane → Sprawdzanie poprawności danych → Lista</li>
+                <li>Źródło: <span class="formula">Dorosła2 wstępnie opłaciła;Dorosły1 od razu opłacił</span></li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h3><span class="step-number">2</span>Automatyczne kolorowanie statusu</h3>
+            <p>W kolumnie F dodaj formułę warunkową:</p>
+            
+            <div class="formula">=JEŻELI(E2="Dorosły1 od razu opłacił";"Rozliczone";"Nierozliczone")</div>
+            
+            <h4>Formatowanie warunkowe:</h4>
+            <ol>
+                <li>Zaznacz kolumnę F</li>
+                <li>Narzędzia główne → Formatowanie warunkowe → Nowa reguła</li>
+                <li>Użyj formuły dla określenia komórek do sformatowania</li>
+                <li>Dla "Rozliczone": <span class="formula">=$F2="Rozliczone"</span> → kolor zielony</li>
+                <li>Dla "Nierozliczone": <span class="formula">=$F2="Nierozliczone"</span> → kolor czerwony</li>
+            </ol>
+        </div>
+
+        <h2>Tabela 2: Transfery do Moniki</h2>
+
+        <div class="card">
+            <h3><span class="step-number">3</span>Struktura tabeli transferów</h3>
+            
+            <div class="table-example">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>A: Data</th>
+                            <th>B: Opis</th>
+                            <th>C: Kwota transferu</th>
+                            <th>D: Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10.01.2025</td>
+                            <td>Zwrot za basen</td>
+                            <td>75</td>
+                            <td><span class="color-indicator green"></span>Zrealizowany</td>
+                        </tr>
+                        <tr>
+                            <td>15.01.2025</td>
+                            <td>Zwrot za lekarza</td>
+                            <td>100</td>
+                            <td><span class="color-indicator orange"></span>Oczekujący</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2>Podsumowania i Formuły</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Podsumowanie dla Moniki</h3>
+                <h4>Suma kosztów wstępnie opłaconych:</h4>
+                <div class="formula">=SUMJEŚLI(Tabela1[Osoba płacąca];"Monika wstępnie opłaciła";Tabela1[Kwota])</div>
+                
+                <h4>Suma otrzymanych transferów:</h4>
+                <div class="formula">=SUMA(Tabela2[Kwota transferu])</div>
+                
+                <h4>Saldo do zwrotu:</h4>
+                <div class="formula">=Suma_kosztów_Moniki - Suma_transferów</div>
+            </div>
+
+            <div class="card">
+                <h3>Podsumowanie dla Adriana</h3>
+                <h4>Suma kosztów bezpośrednich:</h4>
+                <div class="formula">=SUMJEŚLI(Tabela1[Osoba płacąca];"Adrian od razu opłacił";Tabela1[Kwota])</div>
+                
+                <div class="tip">
+                    <strong>Hint:</strong> Adrian wyświetla tylko sumę kosztów, ponieważ płaci bezpośrednio - nie potrzebuje żadnych transferów ani zwrotów.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><span class="step-number">4</span>Sekcja rozliczeń</h3>
+            <p>Utwórz osobną sekcję z podsumowaniem:</p>
+            
+            <div class="table-example">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Osoba</th>
+                            <th>Koszty poniesione</th>
+                            <th>Transfery otrzymane</th>
+                            <th>Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dorosła2</strong></td>
+                            <td>450 zł</td>
+                            <td>175 zł</td>
+                            <td style="color: #ff3b30;"><strong>275 zł do zwrotu</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dorosły1</strong></td>
+                            <td>200 zł</td>
+                            <td>-</td>
+                            <td style="color: #30d158;"><strong>Rozliczony</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><span class="step-number">5</span>Lista nierozliczonych kosztów</h3>
+            <p>Dodaj pomocniczą tabelę pokazującą co jeszcze wymaga zwrotu:</p>
+            
+            <h4>Formuła do wyświetlania nierozliczonych pozycji:</h4>
+            <div class="formula">=JEŻELI(ORAZ(Tabela1[Osoba płacąca]="Dorosła2 wstępnie opłaciła";Tabela1[Status]="Nierozliczone");Tabela1[Opis]&" - "&Tabela1[Kwota]&" zł";"")</div>
+        </div>
+
+        <div class="tip">
+            <strong>Wskazówka:</strong> Użyj formatowania warunkowego aby automatycznie oznaczać kolorem pozycje które zostały już pokryte transferami. Ustaw regułę porównującą daty transferów z datami kosztów.
+        </div>
+
+        <div class="warning">
+            <strong>Ważne:</strong> Pamiętaj o regularnym aktualizowaniu statusów transferów i weryfikacji czy wszystkie koszty zostały prawidłowo przypisane do odpowiedniej osoby.
+        </div>
+
+        <h2>Dodatkowe Funkcjonalności i Hinty</h2>
+
+        <div class="card">
+            <h3>Zaawansowane formuły</h3>
+            
+            <h4>Średnia miesięczna wydatków:</h4>
+            <div class="formula">=ŚREDNIA(SUMA.ILOCZYNÓW((MIESIĄC(Tabela1[Data])=MIESIĄC(DZIŚ()))*Tabela1[Kwota]))</div>
+            
+            <h4>Wydatki w bieżącym miesiącu:</h4>
+            <div class="formula">=SUMA.ILOCZYNÓW((MIESIĄC(Tabela1[Data])=MIESIĄC(DZIŚ()))*(ROK(Tabela1[Data])=ROK(DZIŚ()))*Tabela1[Kwota])</div>
+            
+            <h4>Ile dni od ostatniego transferu:</h4>
+            <div class="formula">=DZIŚ()-MAKS(Tabela2[Data])</div>
+        </div>
+
+        <div class="card">
+            <h3>Automatyzacja statusów</h3>
+            
+            <h4>Status transferu na podstawie daty:</h4>
+            <div class="formula">=JEŻELI(C2<=DZIŚ();"Zrealizowany";"Planowany")</div>
+            
+            <h4>Przypomnienia o przeterminowanych transferach:</h4>
+            <div class="formula">=JEŻELI(ORAZ(D2="Oczekujący";A2<DZIŚ()-7);"⚠️ PRZETERMINOWANY";D2)</div>
+            
+            <div class="tip">
+                <strong>Pro tip:</strong> Dodaj kolumnę z emoji 🔥 dla transferów starszych niż 14 dni - wizualnie od razu widać pilne sprawy!
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Inteligentne kategoryzacje</h3>
+            
+            <h4>Podział na koszty stałe vs jednorazowe:</h4>
+            <div class="formula">=JEŻELI(LUB(B2="trening";B2="szkoły";B2="przedszkola");"Stały";"Jednorazowy")</div>
+            
+            <h4>Sezonowość wydatków:</h4>
+            <div class="formula">=JEŻELI(LUB(MIESIĄC(A2)=7;MIESIĄC(A2)=8);"Wakacje";JEŻELI(LUB(MIESIĄC(A2)=9;MIESIĄC(A2)=10);"Początek roku szkolnego";"Normalny"))</div>
+            
+            <div class="warning">
+                <strong>Uwaga:</strong> Wakacyjne wydatki często są wyższe - warto osobno je śledzić i planować budżet z wyprzedzeniem!
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Dashboard wizualny</h3>
+            
+            <h4>Stopień zadłużenia Dorosłej2:</h4>
+            <div class="formula">=JEŻELI((Suma_kosztów_Dorosłej2-Suma_transferów)>500;"🔴 Wysoki";"🟡 Normalny")</div>
+            
+            <h4>Wykres kołowy wydatków:</h4>
+            <p>Stwórz wykres na podstawie SUMA.JEŻELI dla każdej kategorii:</p>
+            <div class="formula">=SUMA.JEŻELI(Tabela1[Typ];"trening";Tabela1[Kwota])</div>
+            
+            <div class="info">
+                <strong>Ciekawostka:</strong> Excel automatycznie zaktualizuje wykres gdy dodasz nowe pozycje - żywa wizualizacja budżetu!
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Rozliczenia per dziecko</h3>
+            
+            <p>Jeśli masz więcej dzieci, dodaj kolumnę "Dziecko" i analizuj wydatki osobno:</p>
+            
+            <div class="table-example">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dziecko</th>
+                            <th>Koszty miesięczne</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dziecko1</td>
+                            <td>350 zł</td>
+                            <td>📈 +15%</td>
+                        </tr>
+                        <tr>
+                            <td>Dziecko2</td>
+                            <td>280 zł</td>
+                            <td>📉 -5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h4>Formuła trendu:</h4>
+            <div class="formula">=JEŻELI(Miesiąc_bieżący>Miesiąc_poprzedni;"📈 +"&ZAOKR((Miesiąc_bieżący-Miesiąc_poprzedni)/Miesiąc_poprzedni*100;0)&"%";"📉 "&ZAOKR((Miesiąc_bieżący-Miesiąc_poprzedni)/Miesiąc_poprzedni*100;0)&"%")</div>
+        </div>
+
+        <div class="card">
+            <h3>Narzędzia kontrolne</h3>
+            
+            <h4>Sprawdzenie czy wszystko się zgadza:</h4>
+            <div class="formula">=JEŻELI(SUMA(Tabela1[Kwota])=Suma_Dorosłej2+Suma_Dorosłego1;"✅ OK";"❌ BŁĄD")</div>
+            
+            <h4>Największy wydatek miesiąca:</h4>
+            <div class="formula">=INDEKS(Tabela1[Opis];PODAJ.POZYCJĘ(MAKS(Tabela1[Kwota]);Tabela1[Kwota];0))</div>
+            
+            <div class="tip">
+                <strong>Life hack:</strong> Dodaj kolumnę z tygodniem roku - zobaczysz ciekawe wzorce wydatków (np. większe koszty przed feriami)!
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Automatyczne powiadomienia</h3>
+            
+            <h4>Formatowanie dla dużych kwot:</h4>
+            <p>Ustaw formatowanie warunkowe dla kwot > 200 zł - automatycznie zmieni kolor na pomarańczowy</p>
+            
+            <h4>Próg ostrzegawczy dla Dorosłej2:</h4>
+            <div class="formula">=JEŻELI(Saldo_Dorosłej2>1000;"🚨 UWAGA: Wysokie zadłużenie!";"Stan normalny")</div>
+            
+            <div class="warning">
+                <strong>Praktyczny hint:</strong> Ustaw regułę że jak saldo Dorosłej2 przekroczy 500 zł, automatycznie planuje się transfer na weekend!
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Eksport i udostępnianie</h3>
+            
+            <h4>Miesięczny raport:</h4>
+            <p>Stwórz osobny arkusz z podsumowaniem miesięcznym używając formuł:</p>
+            <div class="formula">=SUMA.ILOCZYNÓW((MIESIĄC(Tabela1[Data])=1)*(ROK(Tabela1[Data])=2025)*Tabela1[Kwota])</div>
+            
+            <h4>Udostępnianie przez OneDrive:</h4>
+            <p>Zapisz w chmurze aby oboje rodzice mieli dostęp w czasie rzeczywistym</p>
+            
+            <div class="info">
+                <strong>Bezpieczeństwo:</strong> Ustaw uprawnienia tylko do odczytu dla podsumowań - przypadkowe zmiany mogą zepsuć formuły!
+            </div>
+        </div>
+
+        <h2>Podsumowanie</h2>
+        <div class="card">
+            <p>System składa się z dwóch powiązanych tabel które automatycznie obliczają rozliczenia między rodzicami. Dorosła2 widzi ile jeszcze należy jej się zwrotu, a Dorosły1 ma przejrzysty obraz swoich bezpośrednich wydatków.</p>
+            
+            <p>Kolorowe wskaźniki pomagają szybko identyfikować nierozliczone pozycje i planować kolejne transfery.</p>
+            
+            <div class="tip">
+                <strong>Ostateczny hint:</strong> Rób backup co miesiąc - budżet rodzinny to ważne dane! I pamiętaj - Excel to narzędzie, ale komunikacja między rodzicami jest najważniejsza 😊
+            </div>
+        </div>
+    </div>
+</body>
+</html>

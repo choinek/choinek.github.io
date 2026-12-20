@@ -1,0 +1,1 @@
+.ws-canvas { position: relative; overflow: hidden; background: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.5px) 0 0 / var(--space-6) var(--space-6), var(--canvas-bg); }

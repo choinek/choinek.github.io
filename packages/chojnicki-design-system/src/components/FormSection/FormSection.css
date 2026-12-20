@@ -1,0 +1,10 @@
+/* FormSection: a numbered part of a long form. Hairline on top, mono gold number, Light heading, two-column field grid. */
+.sg-form-section { display: grid; gap: var(--space-4); border-top: 1px solid var(--line); padding-block: var(--space-8) var(--space-2); }
+.sg-form-section-head { display: flex; align-items: baseline; gap: var(--space-3); }
+.sg-form-section-no { font: 500 14px/1 var(--font-mono); letter-spacing: .04em; color: var(--gold-text); }
+.sg-form-section-title { font: 300 28px/1.25 var(--font-display); letter-spacing: -.01em; color: var(--ink); margin: 0; }
+.sg-form-section-desc { margin: 0; }
+.sg-form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
+.sg-form-fields > .sg-field { max-width: none; }
+.sg-form-fields > :is(.full, .sg-choices) { grid-column: 1 / -1; }
+@media (max-width: 640px) { .sg-form-fields { grid-template-columns: minmax(0, 1fr); } }

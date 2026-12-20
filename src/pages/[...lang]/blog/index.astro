@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { SectionHero } from 'chojnicki-design-system';
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts } from '../../../lib/posts';
+import { SITE, type Locale } from '../../../site';
+
+export const getStaticPaths = (() => SITE.locales.map((l) => ({ params: { lang: l === SITE.defaultLocale ? undefined : l }, props: { lang: l } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.props as { lang: Locale };
+const posts = await getPosts(lang);
+const copy = {
+  en: { description: 'Every post on private AI, music, markets and life design, newest first.', lede: 'Notes on private AI, music, markets and life design.', label: 'All posts' },
+  pl: { description: 'Wszystkie wpisy o prywatnym AI, muzyce, rynkach i projektowaniu życia, od najnowszych.', lede: 'Notatki o prywatnym AI, muzyce, rynkach i projektowaniu życia.', label: 'Wszystkie wpisy' },
+}[lang];
+---
+<Base lang={lang} title="Blog" description={copy.description} alternates={{ en: '/blog/', pl: '/pl/blog/' }}>
+  <SectionHero section="me" tile={false} title="Blog" label={copy.label}>{copy.lede}</SectionHero>
+  <div class="sg-page"><PostList posts={posts} lang={lang} /></div>
+</Base>

@@ -1,0 +1,35 @@
+.sg-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sg-prose { font: 400 17px/1.7 var(--font-sans); color: var(--ink); max-width: 68ch; }
+.sg-prose h1 { font: 300 40px/1.15 var(--font-display); letter-spacing: -.015em; margin: var(--space-2) 0 var(--space-4); }
+.sg-prose h2 { font: 300 28px/1.25 var(--font-display); letter-spacing: -.01em; margin: var(--space-12) 0 var(--space-4); }
+.sg-prose h3 { font: 400 20px/1.35 var(--font-display); margin: var(--space-8) 0 var(--space-2); }
+.sg-prose p, .sg-prose ul, .sg-prose ol { margin: 0 0 var(--space-6); }
+.sg-prose li { margin-bottom: var(--space-2); }
+.sg-prose li::marker { color: var(--accent); }
+.sg-prose .lede { font-size: 20px; line-height: 1.6; color: var(--ink); }
+.sg-prose strong { font-weight: 500; color: var(--ink); }
+.sg-prose blockquote { margin: var(--space-8) 0; padding: 0; font: 300 24px/1.4 var(--font-display); color: var(--ink); }
+.sg-prose blockquote::before { content: ""; display: block; width: 48px; height: 1px; background: var(--gold); margin-bottom: var(--space-4); }
+/* Added: a quotation too long to be a pull quote reads as running text beside a gold hairline. */
+.sg-prose blockquote.sg-quote-long { font: 400 17px/1.7 var(--font-sans); padding-left: var(--space-6); border-left: 1px solid var(--gold); }
+.sg-prose blockquote.sg-quote-long::before { content: none; }
+.sg-prose blockquote.sg-quote-long > :last-child { margin-bottom: 0; }
+.sg-prose blockquote footer { font: 400 14px/1.5 var(--font-mono); color: var(--ink-muted); margin-top: var(--space-3); }
+.sg-prose code { font: 400 .9em/1 var(--font-mono); background: var(--surface); padding: .15em .4em; border-radius: var(--radius-sm); }
+.sg-prose pre { background: var(--surface); box-shadow: var(--shadow-edge); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6); overflow-x: auto; margin: 0 0 var(--space-6); }
+.sg-prose pre code { background: none; padding: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.sg-prose hr { border: 0; height: 1px; background: var(--line); margin: var(--space-12) 0; }
+.sg-prose .figure-num { font: 400 15px/1.5 var(--font-mono); color: var(--gold-text); }
+.sg-prose a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+/* Added (not in the source bundle): Markdown also produces images and tables. */
+.sg-prose img { max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+/* Wide tables scroll sideways inside `.sg-table-scroll`. Both edges fade out to show there is more; the same width of
+   padding keeps the first and last column clear of the fade, and the negative margin lines the table up with the text. */
+.sg-prose .sg-table-scroll { --fade: var(--space-6); overflow-x: auto; margin: 0 calc(-1 * var(--fade)) var(--space-6); padding: 0 var(--fade); mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.sg-prose .sg-table-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; mask-image: none; }
+.sg-prose table { border-collapse: collapse; font: 400 15px/1.6 var(--font-sans); color: var(--ink); }
+.sg-prose th, .sg-prose td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); min-width: 14ch; }
+.sg-prose th { font-weight: 500; border-bottom-color: var(--line-strong); }
+/* Added: long words and URLs break instead of widening the page at 320px (WCAG 1.4.10). */
+.sg-prose { overflow-wrap: break-word; }

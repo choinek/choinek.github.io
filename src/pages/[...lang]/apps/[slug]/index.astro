@@ -1,0 +1,55 @@
+---
+// One route renders every app page: /apps/<slug>/ (English) and /pl/apps/<slug>/ (Polish).
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { Button, AppPager, AppSwitcher, type TocItem } from 'chojnicki-design-system';
+import { PostPage } from '../../../../components/PostPage';
+import { mdxComponents } from '../../../../components/mdx';
+import Base from '../../../../layouts/Base.astro';
+import { getApps, appUrl, appHost, appAlternates, parseAppId, type App } from '../../../../lib/apps';
+import { SITE } from '../../../../site';
+import { UI } from '../../../../i18n';
+
+export const getStaticPaths = (async () => {
+  const all = await Promise.all(SITE.locales.map((l) => getApps(l)));
+  return all.flat().map((app) => {
+    const { lang, slug } = parseAppId(app.id);
+    return { params: { lang: lang === SITE.defaultLocale ? undefined : lang, slug }, props: { app } };
+  });
+}) satisfies GetStaticPaths;
+
+const { app } = Astro.props as { app: App };
+const { lang } = parseAppId(app.id);
+const t = UI[lang];
+const d = app.data;
+const host = appHost(app);
+const { Content, headings } = await render(app);
+const alternates = await appAlternates(app);
+const apps = await getApps(lang);
+const nav = apps.map((a) => ({ name: a.data.name, href: appUrl(a), label: a.data.label }));
+
+const toc: TocItem[] = headings.filter((h) => h.depth === 2).map((h) => ({ href: `#${h.slug}`, label: h.text }));
+---
+<Base lang={lang} section="tech" title={d.name} description={d.description} image={d.cover.src} imageAlt={d.coverAlt} alternates={alternates}>
+  <PostPage
+    section="tech"
+    sectionLabel={d.label}
+    title={d.name}
+    lede={d.description}
+    meta={host}
+    tocTitle={t.onThisPage}
+    toc={toc}
+  >
+    <Fragment slot="actions">
+      <Button href={d.url} variant="primary">{t.app.goTo}<span class="sg-visually-hidden"> ({t.app.opens(host)})</span></Button>
+    </Fragment>
+    <Picture slot="cover" src={d.cover} alt={d.coverAlt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[680, 1360]} sizes="(min-width: 760px) 680px, 100vw" loading="eager" fetchpriority="high" />
+    <Content components={mdxComponents({ table: t.table })} />
+    <Fragment slot="after">
+      <p><Button href={d.url} variant="quiet" arrow>{t.app.goTo}<span class="sg-visually-hidden"> ({t.app.opens(host)})</span></Button></p>
+      <AppPager items={nav} currentHref={appUrl(app)} navLabel={t.app.moreApps} previousLabel={t.app.previous} nextLabel={t.app.next} />
+      <AppSwitcher items={nav} currentHref={appUrl(app)} title={t.app.allApps} id="all-apps" />
+    </Fragment>
+  </PostPage>
+</Base>

@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import { SectionHero, AppGrid, type AppCardProps } from 'chojnicki-design-system';
+import Base from '../../../layouts/Base.astro';
+import { getApps, appUrl, appHost } from '../../../lib/apps';
+import { SITE, type Locale } from '../../../site';
+import { UI } from '../../../i18n';
+
+export const getStaticPaths = (() => SITE.locales.map((l) => ({ params: { lang: l === SITE.defaultLocale ? undefined : l }, props: { lang: l } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.props as { lang: Locale };
+const t = UI[lang];
+const copy = {
+  en: { description: 'Small web apps by Adrian Chojnicki: bank statement preview, image and Markdown editors, an Ollama interface and a 3D model viewer.', lede: 'Small tools I built for myself and keep online. Open one to see what it does, then go to the app.' },
+  pl: { description: 'Małe aplikacje webowe Adriana Chojnickiego: podgląd wyciągów bankowych, edytory obrazków i Markdown, interfejs do Ollama i przeglądarka modeli 3D.', lede: 'Małe narzędzia, które zbudowałem dla siebie i trzymam online. Otwórz jedno, żeby zobaczyć, co robi, i przejdź do aplikacji.' },
+}[lang];
+
+const apps = await getApps(lang);
+const cards: AppCardProps[] = await Promise.all(
+  apps.map(async (app, i) => {
+    const widths = i === 0 ? [640, 960, 1280] : [540, 1080];
+    const img = await getImage({ src: app.data.cover, widths, format: 'webp' });
+    return {
+      label: app.data.label,
+      title: app.data.name,
+      href: appUrl(app),
+      description: app.data.description,
+      host: appHost(app),
+      image: {
+        src: img.src,
+        srcSet: img.srcSet.attribute,
+        sizes: i === 0 ? '(min-width: 860px) 640px, 100vw' : '(min-width: 760px) 540px, 100vw',
+        width: Number(img.attributes.width),
+        height: Number(img.attributes.height),
+        alt: app.data.coverAlt,
+      },
+    };
+  }),
+);
+---
+<Base lang={lang} section="tech" title={t.apps} description={copy.description} alternates={{ en: '/apps/', pl: '/pl/apps/' }}>
+  <SectionHero section="tech" title={t.apps} label={t.sections.tech}>{copy.lede}</SectionHero>
+  <AppGrid className="sg-page" apps={cards} />
+</Base>

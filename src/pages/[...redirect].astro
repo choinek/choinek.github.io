@@ -1,0 +1,30 @@
+---
+// Old URLs (each post's `redirectFrom`, plus the old apps pages) → their new home. Static hosts can't send real 301s,
+// so this emits an instant refresh plus a canonical link, which search engines treat as a permanent move.
+import type { GetStaticPaths } from 'astro';
+import { getPosts, postUrl } from '../lib/posts';
+import { SITE } from '../site';
+import { APPS_REDIRECTS } from '../apps';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return [
+    ...posts.flatMap((p) => p.data.redirectFrom.map((from) => ({ from, to: postUrl(p), title: p.data.title }))),
+    ...APPS_REDIRECTS.map((r) => ({ ...r, title: 'Apps' })),
+  ].map(({ from, to, title }) => ({ params: { redirect: from.replace(/^\/|\/$/g, '') }, props: { to, title } }));
+}) satisfies GetStaticPaths;
+
+const { to, title } = Astro.props as { to: string; title: string };
+const href = new URL(to, SITE.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={href} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><p>Moved to <a href={to}>{title}</a>.</p></body>
+</html>

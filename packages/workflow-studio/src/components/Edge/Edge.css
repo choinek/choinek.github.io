@@ -1,0 +1,16 @@
+.ws-edge { position: relative; display: block; --ws-edge-a: var(--edge-idle-a); --ws-edge-b: var(--edge-idle-b); pointer-events: none; }
+.ws-edge svg { display: block; overflow: visible; }
+.ws-edge path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.ws-edge-a { stop-color: var(--ws-edge-a); }
+.ws-edge-b { stop-color: var(--ws-edge-b); }
+.ws-edge-head { fill: var(--ws-edge-b); }
+.ws-edge-packet { fill: var(--primary); stroke: var(--packet-stroke); stroke-width: 2; }
+.ws-edge-pill { position: absolute; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-fg); font-family: var(--font-mono); white-space: nowrap; }
+.ws-edge.is-selected { --ws-edge-a: var(--edge-selected-a); --ws-edge-b: var(--edge-selected-b); }
+.ws-edge.is-done { --ws-edge-a: var(--edge-done-a); --ws-edge-b: var(--edge-done-b); }
+.ws-edge.is-active { --ws-edge-a: var(--edge-active-a); --ws-edge-b: var(--edge-active-b); }
+.ws-edge.is-rework { --ws-edge-a: var(--edge-rework); --ws-edge-b: var(--edge-rework); }
+.ws-edge.is-selected path, .ws-edge.is-active path { stroke-width: 2; }
+.ws-edge.is-done svg { filter: var(--edge-glow-done); }
+.ws-edge.is-active svg { filter: var(--edge-glow-active); }
+.ws-edge.is-rework .ws-edge-pill { background: var(--edge-rework-pill-bg); color: var(--edge-rework-pill-fg); }

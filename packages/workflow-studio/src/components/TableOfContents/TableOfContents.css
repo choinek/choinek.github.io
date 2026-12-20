@@ -1,0 +1,8 @@
+.ws-toc { box-sizing: border-box; width: 240px; }
+.ws-toc-title { padding: 0 10px var(--space-2); color: var(--muted-foreground); text-transform: uppercase; }
+.ws-toc-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ws-toc-link { display: block; padding: 6px 10px; border-radius: var(--radius-sm); color: var(--muted-foreground); text-decoration: none; }
+.ws-toc-link.is-sub { padding-left: 26px; }
+.ws-toc-link:hover { color: var(--foreground); }
+.ws-toc-link[aria-current="location"] { background: var(--accent); color: var(--accent-foreground); }
+.ws-toc a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

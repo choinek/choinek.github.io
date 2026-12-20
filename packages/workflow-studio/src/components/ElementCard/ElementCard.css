@@ -1,0 +1,7 @@
+.ws-el { display: flex; align-items: center; gap: var(--space-3); box-sizing: border-box; width: 220px; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--card-foreground); font-family: inherit; text-align: left; cursor: grab; }
+.ws-el:hover { background: var(--accent); }
+.ws-el-tile { display: grid; place-items: center; width: 40px; height: 40px; flex: none; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--muted); }
+.ws-el-text { display: flex; flex-direction: column; min-width: 0; }
+.ws-el-desc { overflow: hidden; color: var(--muted-foreground); text-overflow: ellipsis; white-space: nowrap; }
+
+.ws-el:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

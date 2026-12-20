@@ -1,0 +1,67 @@
+---
+// The one page shell: <head>, header, <main>, footer. Every page uses it.
+import { Font } from 'astro:assets';
+import { Menu, Footer, type Section } from 'chojnicki-design-system';
+import 'chojnicki-design-system/styles.css';
+import '../styles/site.css';
+import Seo, { type Props as SeoProps } from '../components/Seo.astro';
+import { SITE, localePrefix } from '../site';
+import { UI } from '../i18n';
+
+export interface Props extends SeoProps {
+  section?: Section;
+}
+
+const { section = 'me', ...seo } = Astro.props;
+const lang = seo.lang;
+const t = UI[lang];
+const prefix = localePrefix(lang);
+const path = Astro.url.pathname;
+
+const items = [
+  { label: t.blog, href: `${prefix}/blog/` },
+  { label: t.apps, href: `${prefix}/apps/` },
+].map((i) => ({ ...i, current: path.startsWith(i.href) }));
+
+// Language links: the same page in the other language when it exists, otherwise that language's home page.
+const languages = SITE.locales.map((l) => ({
+  label: SITE.localeNames[l],
+  href: seo.alternates?.[l] ?? `${localePrefix(l)}/`,
+  ...(l !== lang && { lang: l }),
+}));
+---
+<!doctype html>
+<html lang={lang === 'pl' ? 'pl' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--astro-font-sans" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--astro-font-display" preload={[{ weight: 300, style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--astro-font-mono" />
+    <Seo {...seo} />
+  </head>
+  <body data-section={section}>
+    <Menu brand={SITE.name} homeHref={`${prefix}/`} items={items} skipLabel={t.skip} menuLabel={t.menu} navLabel={t.nav} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer
+      brand={SITE.name}
+      homeHref={`${prefix}/`}
+      tagline={t.tagline}
+      columns={[
+        { title: t.blog, links: [{ label: t.allPosts, href: `${prefix}/blog/` }, { label: 'RSS', href: '/rss.xml' }] },
+        { title: t.language, links: languages },
+        { title: t.about, links: [{ label: 'GitHub', href: 'https://github.com/choinek' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adrian-chojnicki/' }] },
+      ]}
+      copyright={`© ${new Date().getFullYear()} ${SITE.name}`}
+      note={t.footerNote}
+    />
+    <script>
+      import { init } from 'chojnicki-design-system/behaviors/menu';
+      init();
+    </script>
+  </body>
+</html>

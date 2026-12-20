@@ -1,0 +1,16 @@
+.ws-node { display: flex; flex-direction: column; gap: var(--space-3); box-sizing: border-box; width: 240px; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--node-surface); box-shadow: var(--node-shadow); color: var(--card-foreground); }
+.ws-node-head { display: flex; align-items: center; gap: var(--space-3); }
+.ws-node-tile { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; color: var(--muted-foreground); }
+.ws-node-names { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.ws-node-kind { color: var(--muted-foreground); text-transform: uppercase; }
+.ws-node-check { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); }
+.ws-node-chip { overflow: hidden; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--muted); color: var(--foreground); font-family: var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.ws-node-bar { overflow: hidden; height: 3px; border-radius: 2px; background: var(--muted); }
+.ws-node-bar > i { display: block; height: 100%; border-radius: 2px; }
+.ws-node.is-done { border-color: var(--primary); box-shadow: var(--node-shadow), var(--done-shadow); }
+.ws-node.is-done .ws-node-tile { background: var(--primary); color: var(--primary-foreground); }
+.ws-node.is-done .ws-node-bar > i { background: var(--primary); }
+.ws-node.is-running { border-color: var(--signal); box-shadow: var(--node-shadow), var(--running-shadow); }
+.ws-node.is-running .ws-node-tile { background: var(--signal); color: var(--signal-foreground); }
+.ws-node.is-running .ws-node-bar > i { background: var(--signal); }
+.ws-node.is-selected { outline: 2px solid var(--ring); outline-offset: 2px; }

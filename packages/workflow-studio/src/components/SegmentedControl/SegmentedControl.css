@@ -1,0 +1,7 @@
+.ws-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius-md) + 3px); background: var(--card); }
+.ws-seg-item { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); font-family: inherit; cursor: pointer; }
+.ws-seg-mono .ws-seg-item { font-family: var(--font-mono); }
+.ws-seg-item[aria-pressed="true"] { background: var(--accent); color: var(--accent-foreground); }
+.ws-seg-primary .ws-seg-item[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+
+.ws-seg-item:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

@@ -1,0 +1,6 @@
+/* Host glue only: wires Astro's self-hosted fonts into the design system's font tokens. Nothing else belongs here. */
+:root {
+  --font-display: var(--astro-font-display);
+  --font-sans: var(--astro-font-sans);
+  --font-mono: var(--astro-font-mono);
+}

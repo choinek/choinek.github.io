@@ -1,0 +1,6 @@
+/* One page column. The full-width bands (header, heroes, article, footer) and `.sg-page` share the same side
+   gutter, so their content lines up at every width while their borders still run edge to edge. Load last. */
+:root { --page-max: 1100px; --page-gutter: max(var(--space-6), calc((100% - var(--page-max)) / 2)); }
+.sg-header, .sg-hero, .sg-article-layout, .sg-footer, .sg-page { padding-inline: var(--page-gutter); }
+.sg-page { padding-block: var(--space-8) var(--space-12); }
+.sg-hero-bars { right: var(--page-gutter); }

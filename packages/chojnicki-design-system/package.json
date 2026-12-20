@@ -1,0 +1,36 @@
+{
+  "name": "chojnicki-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "chojnicki-design-system: the personal brand design system of Adrian Chojnicki. Tokens, typed React (TSX) components rendered to static HTML, and a component catalogue.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./styles/*": "./dist/styles/*",
+    "./behaviors/*": {
+      "types": "./dist/behaviors/*.d.ts",
+      "default": "./dist/behaviors/*.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "build": "rm -rf dist && node scripts/build-tokens.mjs && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "catalogue": "node scripts/build-tokens.mjs && tsx scripts/catalogue.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {}
+}

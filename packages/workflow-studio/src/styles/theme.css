@@ -1,0 +1,31 @@
+/*
+ * Neon theme — composite values.
+ * These are the source's gradients, glows and filters, which tokens.json
+ * cannot hold (they use gradients, color-mix() and var()). Names and values
+ * are the source's own. Plain colours and node-shadow live in tokens.json.
+ */
+:root {
+  color-scheme: dark;
+
+  --canvas-bg:
+    radial-gradient(60% 55% at 12% 8%, oklch(0.3 0.09 295 / 55%), transparent 70%),
+    radial-gradient(50% 50% at 92% 95%, oklch(0.5 0.13 118 / 16%), transparent 70%),
+    var(--background);
+  --node-surface: linear-gradient(
+    155deg,
+    oklch(0.3 0.04 295) 0%,
+    oklch(0.24 0.028 295) 58%,
+    oklch(0.265 0.05 305) 100%
+  );
+  --running-shadow:
+    0 0 0 4px color-mix(in oklab, var(--signal) 22%, transparent),
+    0 0 34px -2px color-mix(in oklab, var(--signal) 60%, transparent);
+  --done-shadow: 0 0 26px -6px color-mix(in oklab, var(--primary) 45%, transparent);
+  --done-pulse: color-mix(in oklab, var(--primary) 75%, transparent);
+  --finish-glow: color-mix(in oklab, var(--primary) 38%, transparent);
+  --hub-done-filter: drop-shadow(0 0 12px color-mix(in oklab, var(--primary) 45%, transparent));
+  --logo-bg: linear-gradient(135deg, oklch(0.93 0.21 118), oklch(0.72 0.19 295));
+  --edge-glow-done: drop-shadow(0 0 3px oklch(0.72 0.19 295 / 50%));
+  --edge-glow-active: drop-shadow(0 0 6px oklch(0.93 0.21 118 / 80%));
+}
+

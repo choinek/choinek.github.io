@@ -1,0 +1,63 @@
+---
+// One route renders every post: /blog/<slug>/ (English) and /pl/blog/<slug>/ (Polish).
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import type { TocItem } from 'chojnicki-design-system';
+import { PostPage } from '../../../../components/PostPage';
+import { mdxComponents } from '../../../../components/mdx';
+import Base from '../../../../layouts/Base.astro';
+import { getPosts, parseId, postAlternates, readingMinutes, type Post } from '../../../../lib/posts';
+import { SITE, type Locale } from '../../../../site';
+import { UI, formatDate } from '../../../../i18n';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    const { lang, slug } = parseId(post.id);
+    return { params: { lang: lang === SITE.defaultLocale ? undefined : lang, slug }, props: { post, alternates: postAlternates(post, posts) } };
+  });
+}) satisfies GetStaticPaths;
+
+const { post, alternates } = Astro.props as { post: Post; alternates: Partial<Record<Locale, string>> };
+const { lang } = parseId(post.id);
+const t = UI[lang];
+const { Content, headings } = await render(post);
+const d = post.data;
+
+// h2 → numbered entries, h3 → nested under the preceding h2.
+const toc: TocItem[] = [];
+for (const h of headings) {
+  const item = { href: `#${h.slug}`, label: h.text };
+  if (h.depth === 2) toc.push(item);
+  else if (h.depth === 3 && toc.length) (toc.at(-1)!.children ??= []).push(item);
+}
+---
+<Base
+  lang={lang}
+  section={d.section}
+  title={d.title}
+  description={d.description}
+  image={d.cover?.src}
+  imageAlt={d.coverAlt}
+  alternates={alternates}
+  article={{ published: d.date, modified: d.updated, tags: d.tags }}
+>
+  <PostPage
+    section={d.section}
+    sectionLabel={t.sections[d.section]}
+    title={d.title}
+    lede={d.description}
+    author={`${t.by} ${SITE.author.name}`}
+    date={d.date.toISOString().slice(0, 10)}
+    dateLabel={formatDate(d.date, lang)}
+    readingTime={t.minRead(readingMinutes(post.body))}
+    tocTitle={t.onThisPage}
+    toc={toc}
+  >
+    {d.cover && (
+      <Picture slot="cover" src={d.cover} alt={d.coverAlt ?? ''} formats={['avif', 'webp']} widths={[680, 1360]} sizes="(min-width: 760px) 680px, 100vw" loading="eager" fetchpriority="high" />
+    )}
+    <Content components={mdxComponents({ table: t.table })} />
+  </PostPage>
+</Base>

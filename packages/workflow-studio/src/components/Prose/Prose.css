@@ -1,0 +1,26 @@
+.ws-prose { max-width: 680px; color: var(--foreground); font-size: 16px; line-height: 26px; }
+.ws-prose > :first-child { margin-top: 0; }
+.ws-prose > :last-child { margin-bottom: 0; }
+.ws-prose h1 { margin: 0 0 var(--space-4); font-size: 32px; font-weight: 700; line-height: 38px; letter-spacing: -0.02em; }
+.ws-prose h2 { margin: 40px 0 var(--space-3); font-size: 22px; font-weight: 600; line-height: 28px; letter-spacing: -0.01em; }
+.ws-prose h3 { margin: 28px 0 var(--space-2); font-size: 17px; font-weight: 600; line-height: 24px; }
+.ws-prose p { margin: 0 0 var(--space-4); }
+.ws-prose strong { font-weight: 600; }
+.ws-prose a { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--muted-foreground); text-underline-offset: 3px; }
+.ws-prose a:hover { text-decoration-color: var(--primary); }
+.ws-prose ul, .ws-prose ol { margin: 0 0 var(--space-4); padding-left: 22px; }
+.ws-prose li { margin: 6px 0; }
+.ws-prose li::marker { color: var(--muted-foreground); }
+.ws-prose blockquote { margin: var(--space-6) 0; padding: var(--space-4) var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--card-foreground); font-size: 18px; line-height: 28px; }
+.ws-prose blockquote p { margin: 0; }
+.ws-prose blockquote cite { display: block; margin-top: var(--space-2); color: var(--muted-foreground); font-size: 13px; font-style: normal; line-height: 18px; }
+.ws-prose code { padding: 2px 6px; white-space: nowrap; border-radius: 4px; background: var(--muted); font-family: var(--font-mono); font-size: 0.85em; }
+.ws-prose pre { overflow: auto; margin: var(--space-6) 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); font-family: var(--font-mono); font-size: 13px; line-height: 20px; }
+.ws-prose pre code { padding: 0; background: none; font-size: inherit; white-space: inherit; }
+.ws-prose hr { height: 1px; margin: 40px 0; border: 0; background: var(--border); }
+.ws-prose img.ws-inline, .ws-prose .ws-inline { display: inline-block; width: auto; height: 1.25em; margin: 0 2px; border-radius: 4px; vertical-align: -0.25em; }
+.ws-prose table { width: 100%; margin: var(--space-6) 0; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.ws-prose th { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-weight: 500; text-align: left; }
+.ws-prose td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+.ws-prose .ws-figure, .ws-prose .ws-sbox { margin: var(--space-6) 0; }
+.ws-prose a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

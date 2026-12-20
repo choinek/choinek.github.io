@@ -1,0 +1,10 @@
+---
+import { SectionHero, Button } from 'chojnicki-design-system';
+import Base from '../layouts/Base.astro';
+---
+<Base lang="en" title="Page not found" description="This page does not exist. It may have moved when the site was rebuilt." noindex>
+  <SectionHero section="me" tile={false} title="Page not found" label="404">
+    This page does not exist. It may have moved when the site was rebuilt.
+  </SectionHero>
+  <p class="sg-page"><Button href="/blog/" variant="primary">Browse all posts</Button></p>
+</Base>
