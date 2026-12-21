@@ -46,9 +46,9 @@ describe('Article', () => {
     ]);
   });
 
-  it('header: tile row, prose with the page h1 and lede, then meta', () => {
+  it('header: tile row, page h1, meta, then lede', () => {
     const header = doc.querySelector('header.sg-article-head')!;
-    expect(Array.from(header.children).map((c) => c.className)).toEqual(['sg-tile-row', 'sg-prose', 'sg-meta']);
+    expect(Array.from(header.children).map((c) => c.className)).toEqual(['sg-tile-row', 'sg-prose', 'sg-meta', 'sg-prose']);
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
     expect(header.querySelector('.sg-prose > h1')!.textContent).toBe('A private RAG database in one weekend');
     expect(header.querySelector('.sg-prose > p.lede')).not.toBeNull();

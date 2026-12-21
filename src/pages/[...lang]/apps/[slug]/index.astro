@@ -8,7 +8,7 @@ import { PostPage } from '../../../../components/PostPage';
 import { mdxComponents } from '../../../../components/mdx';
 import Base from '../../../../layouts/Base.astro';
 import { getApps, appUrl, appHost, appAlternates, parseAppId, type App } from '../../../../lib/apps';
-import { SITE } from '../../../../site';
+import { SITE, localePrefix } from '../../../../site';
 import { UI } from '../../../../i18n';
 
 export const getStaticPaths = (async () => {
@@ -31,10 +31,12 @@ const nav = apps.map((a) => ({ name: a.data.name, href: appUrl(a), label: a.data
 
 const toc: TocItem[] = headings.filter((h) => h.depth === 2).map((h) => ({ href: `#${h.slug}`, label: h.text }));
 ---
-<Base lang={lang} section="tech" title={d.name} description={d.description} image={d.cover.src} imageAlt={d.coverAlt} alternates={alternates}>
+<Base lang={lang} section="tech" title={d.name} description={d.description} image={d.cover.src} imageAlt={d.coverAlt} alternates={alternates} breadcrumbs={[{ name: t.apps, path: `${localePrefix(lang)}/apps/` }, { name: d.name, path: appUrl(app) }]}>
   <PostPage
     section="tech"
     sectionLabel={d.label}
+    crumbs={[{ label: t.apps, href: `${localePrefix(lang)}/apps/` }]}
+    crumbsLabel={t.breadcrumbs}
     title={d.name}
     lede={d.description}
     meta={host}

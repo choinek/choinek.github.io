@@ -8,6 +8,8 @@ export interface ArticleHeaderProps extends BaseProps {
   section: Section;
   /** Text beside the tile, e.g. "Tech · Demo". Defaults to the section name. */
   label?: string;
+  /** A <Breadcrumbs> trail. Replaces the section tile row. */
+  breadcrumbs?: ReactNode;
   /** The page's only h1. */
   title: ReactNode;
   /** Opening sentence under the title. */
@@ -26,10 +28,11 @@ export interface ArticleHeaderProps extends BaseProps {
   actions?: ReactNode;
 }
 
-/** Article header: section tile row, h1 and lede, then a meta line with author, date and reading time. */
+/** Article header: breadcrumbs (or the section tile row), h1, the byline right under it, then the lede. A hairline closes it. */
 export function ArticleHeader({
   section,
   label,
+  breadcrumbs,
   title,
   lede,
   author,
@@ -43,12 +46,10 @@ export function ArticleHeader({
 }: ArticleHeaderProps) {
   return (
     <header className={cx('sg-article-head', className)} style={style}>
-      <SectionTileRow section={section}>{label}</SectionTileRow>
+      {breadcrumbs ?? <SectionTileRow section={section}>{label}</SectionTileRow>}
       <div className="sg-prose">
         <h1>{title}</h1>
-        {lede && <p className="lede">{lede}</p>}
       </div>
-      {actions && <div className="sg-article-actions">{actions}</div>}
       <div className="sg-meta">
         {meta ?? (
           <>
@@ -58,6 +59,12 @@ export function ArticleHeader({
           </>
         )}
       </div>
+      {lede && (
+        <div className="sg-prose">
+          <p className="lede">{lede}</p>
+        </div>
+      )}
+      {actions && <div className="sg-article-actions">{actions}</div>}
     </header>
   );
 }

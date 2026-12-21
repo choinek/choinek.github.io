@@ -31,9 +31,15 @@
 .sg-prose table { border-collapse: collapse; font: 400 var(--text-md)/1.6 var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
 .sg-prose th, .sg-prose td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); min-width: 9ch; }
 .sg-prose td > p:last-child { margin-bottom: 0; }
+/* Right-aligned (numeric) columns need no minimum width, so three of them fit a phone. */
+.sg-prose :is(th, td):is([align="right"], [style*="right"]) { min-width: 0; white-space: nowrap; }
 .sg-prose th { font-weight: 500; border-bottom-color: var(--line-strong); }
 /* Added: long words and URLs break instead of widening the page at 320px (WCAG 1.4.10). */
 .sg-prose { overflow-wrap: break-word; }
 /* Headings break into lines of similar length; paragraphs avoid a lone last word. */
-.sg-prose :is(h1, h2, h3), .sg-prose .lede { text-wrap: balance; }
+.sg-prose :is(h1, h2, h3) { text-wrap: balance; }
 .sg-prose :is(p, li) { text-wrap: pretty; }
+/* Justified running text, with hyphenation in the page's language. Not on phones: a narrow column would open gaps. */
+@media (min-width: 640px) {
+  .sg-prose > p, .sg-prose > :is(ul, ol) li { text-align: justify; hyphens: auto; }
+}

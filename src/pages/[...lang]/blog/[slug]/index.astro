@@ -7,8 +7,8 @@ import type { TocItem } from 'chojnicki-design-system';
 import { PostPage } from '../../../../components/PostPage';
 import { mdxComponents } from '../../../../components/mdx';
 import Base from '../../../../layouts/Base.astro';
-import { getPosts, parseId, postAlternates, readingMinutes, type Post } from '../../../../lib/posts';
-import { SITE, type Locale } from '../../../../site';
+import { getPosts, parseId, postUrl, postAlternates, readingMinutes, type Post } from '../../../../lib/posts';
+import { SITE, localePrefix, type Locale } from '../../../../site';
 import { UI, formatDate } from '../../../../i18n';
 import { tie } from '../../../../typography';
 
@@ -42,11 +42,14 @@ for (const h of headings) {
   image={d.cover?.src}
   imageAlt={d.coverAlt}
   alternates={alternates}
+  breadcrumbs={[{ name: t.blog, path: `${localePrefix(lang)}/blog/` }, { name: d.title, path: postUrl(post) }]}
   article={{ published: d.date, modified: d.updated, tags: d.tags }}
 >
   <PostPage
     section={d.section}
     sectionLabel={t.sections[d.section]}
+    crumbs={[{ label: t.blog, href: `${localePrefix(lang)}/blog/` }]}
+    crumbsLabel={t.breadcrumbs}
     title={tie(d.title, lang)}
     lede={tie(d.description, lang)}
     author={`${t.by} ${SITE.author.name}`}

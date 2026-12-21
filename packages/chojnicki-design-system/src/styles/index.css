@@ -9,6 +9,7 @@
 @import '../components/Sidebar/Sidebar.css';
 @import '../components/TableOfContents/TableOfContents.css';
 @import '../components/Article/Article.css';
+@import '../components/Breadcrumbs/Breadcrumbs.css';
 @import '../components/Typography/Typography.css';
 @import '../components/Hero/Hero.css';
 @import '../components/PostCard/PostCard.css';

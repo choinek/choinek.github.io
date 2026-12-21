@@ -15,9 +15,11 @@ export interface Props {
   /** Other language versions of this page: { en: '/blog/x/', pl: '/pl/blog/x/' }. */
   alternates?: Partial<Record<Locale, string>>;
   noindex?: boolean;
+  /** Trail to this page, for the BreadcrumbList JSON-LD. */
+  breadcrumbs?: { name: string; path: string }[];
 }
 
-const { title, description, lang, image, imageAlt, article, alternates = {}, noindex = false } = Astro.props;
+const { title, description, lang, image, imageAlt, article, alternates = {}, noindex = false, breadcrumbs } = Astro.props;
 const canonical = new URL(Astro.props.canonical ?? Astro.url.pathname, SITE.url).href;
 const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
 const ogImage = image ? new URL(image, SITE.url).href : undefined;
@@ -40,6 +42,11 @@ const jsonLd = article
       ...(article.tags?.length ? { keywords: article.tags.join(', ') } : {}),
     }
   : { '@context': 'https://schema.org', '@type': 'WebPage', name: fullTitle, description, inLanguage: lang, url: canonical, author: person };
+const crumbsLd = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE.url).href })),
+};
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
@@ -59,3 +66,4 @@ const jsonLd = article
 {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
 <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+{crumbsLd && <script type="application/ld+json" set:html={JSON.stringify(crumbsLd)} />}

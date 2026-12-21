@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
-import { ArticleLayout, Article, ArticleHeader, Prose, TableOfContents, Figure, type Section, type TocItem } from 'chojnicki-design-system';
+import { ArticleLayout, Article, ArticleHeader, Breadcrumbs, Prose, TableOfContents, Figure, type Section, type TocItem, type Crumb } from 'chojnicki-design-system';
 
 export interface PostPageProps {
   section: Section;
   /** Section name in the page's language. */
   sectionLabel: string;
+  /** Trail above the title; the section name is added as its last step. */
+  crumbs: Crumb[];
+  crumbsLabel: string;
   title: string;
   lede: string;
   author?: string;
@@ -27,13 +30,13 @@ export interface PostPageProps {
 }
 
 /** The article page, composed from the brand components. Rendered at build time only. */
-export function PostPage({ section, sectionLabel, title, lede, author, date, dateLabel, readingTime, meta, actions, tocTitle, toc, cover, after, children }: PostPageProps) {
+export function PostPage({ section, sectionLabel, crumbs, crumbsLabel, title, lede, author, date, dateLabel, readingTime, meta, actions, tocTitle, toc, cover, after, children }: PostPageProps) {
   return (
     <ArticleLayout section={section} toc={toc.length > 1 ? <TableOfContents items={toc} title={tocTitle} /> : undefined}>
       <Article>
         <ArticleHeader
           section={section}
-          label={sectionLabel}
+          breadcrumbs={<Breadcrumbs label={crumbsLabel} items={[...crumbs, { label: sectionLabel }]} />}
           title={title}
           lede={lede}
           {...(author !== undefined && { author })}

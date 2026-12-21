@@ -13,6 +13,7 @@ export * from './components/Footer/index.js';
 export * from './components/Sidebar/index.js';
 export * from './components/TableOfContents/index.js';
 export * from './components/Article/index.js';
+export * from './components/Breadcrumbs/index.js';
 export * from './components/Typography/index.js';
 export * from './components/Hero/index.js';
 export * from './components/PostCard/index.js';

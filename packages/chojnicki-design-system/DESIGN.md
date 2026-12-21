@@ -122,7 +122,8 @@ On a near-black page a classic drop shadow is almost invisible, so depth comes f
 - **Monogram:** the AC mark.
 - **Menu:** the site header, with a skip link, the wordmark, main navigation marking the current page in the section colour, and a menu button on small screens.
 - **Typography:** `.sg-prose` styles everything Markdown produces: headings, lede, lists, links, blockquote, code and highlighted figures.
-- **Article:** the article page: header with section tile and meta, hero figure, 68-character prose column, table of contents beside it.
+- **Article:** the article page: header (breadcrumbs, title, byline, muted lede, closing hairline), hero figure, prose column of `--measure`, table of contents beside it. Running text is justified with hyphenation from 640px up, ragged on phones.
+- **Breadcrumbs:** a mono trail above a page title ("Blog / Tech"); the last step is the section, in its colour.
 - **Image:** a figure with caption and mono credit.
 - **Gallery:** a responsive 4:3 image grid with captions.
 - **TableOfContents:** a numbered "On this page" list; the current section is marked with `aria-current`.
