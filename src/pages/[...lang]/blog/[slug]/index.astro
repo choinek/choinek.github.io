@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import { Picture } from 'astro:assets';
 import type { TocItem } from 'chojnicki-design-system';
 import { PostPage } from '../../../../components/PostPage';
+import Animation from '../../../../components/posts/Animation.astro';
 import { mdxComponents } from '../../../../components/mdx';
 import Base from '../../../../layouts/Base.astro';
 import { getPosts, parseId, postUrl, postAlternates, readingMinutes, type Post } from '../../../../lib/posts';
@@ -24,6 +25,11 @@ const { post, alternates } = Astro.props as { post: Post; alternates: Partial<Re
 const { lang } = parseId(post.id);
 const t = UI[lang];
 const { Content, headings } = await render(post);
+// A post with animation.mp4 and animation.png beside it shows that instead of the cover; the cover stays the social image.
+const files = import.meta.glob<string>('../../../../content/posts/*/*/animation.{mp4,png}', { query: '?url', import: 'default', eager: true });
+const file = (name: string) => Object.entries(files).find(([path]) => path.endsWith(`/posts/${lang}/${parseId(post.id).slug}/${name}`))?.[1];
+const video = file('animation.mp4');
+const still = file('animation.png');
 const d = post.data;
 
 // h2 → numbered entries, h3 → nested under the preceding h2.
@@ -59,7 +65,9 @@ for (const h of headings) {
     tocTitle={t.onThisPage}
     toc={toc}
   >
-    {d.cover && (
+    {video && still ? (
+      <Animation slot="cover" src={video} poster={still} label={d.coverAlt ?? d.title} width={1080} height={1350} />
+    ) : d.cover && (
       <Picture slot="cover" src={d.cover} alt={d.coverAlt ?? ''} formats={['avif', 'webp']} widths={[680, 1360]} sizes="(min-width: 760px) 680px, 100vw" loading="eager" fetchpriority="high" />
     )}
     <Content components={mdxComponents({ table: t.table })} />

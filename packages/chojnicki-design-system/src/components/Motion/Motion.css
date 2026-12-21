@@ -1,0 +1,3 @@
+/* Motion: a tall animated figure stays narrow and centred, so it does not take over the page. */
+.sg-motion { display: block; width: 100%; max-width: 38ch; height: auto; margin-inline: auto; border-radius: var(--radius-lg); background: var(--surface); }
+.sg-motion:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

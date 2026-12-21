@@ -1,0 +1,11 @@
+---
+// An animated figure: the design system's <Motion> plus the script that starts it.
+import { Motion, type MotionProps } from 'chojnicki-design-system';
+
+type Props = MotionProps;
+---
+<Motion {...Astro.props} />
+<script>
+  import { init } from 'chojnicki-design-system/behaviors/motion';
+  init();
+</script>

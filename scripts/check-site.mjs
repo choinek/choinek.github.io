@@ -40,7 +40,7 @@ for (const f of files.filter((f) => f.endsWith('.css'))) {
 }
 
 // Minimal static server for dist/ (directory URLs → index.html), like any static host.
-const TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', woff2: 'font/woff2', xml: 'application/xml', txt: 'text/plain', md: 'text/markdown', avif: 'image/avif', webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png' };
+const TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', woff2: 'font/woff2', xml: 'application/xml', txt: 'text/plain', md: 'text/markdown', avif: 'image/avif', webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4' };
 const server = createServer((req, res) => {
   let p = join(DIST, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   try { if (statSync(p).isDirectory()) p = join(p, 'index.html'); } catch {}

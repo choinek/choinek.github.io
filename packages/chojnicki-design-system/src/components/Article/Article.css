@@ -12,3 +12,5 @@
 }
 /* Added: a middle dot between the meta items, as on the post cards. Not on small screens, where the items wrap and a line would start with a dot. */
 @media (min-width: 641px) { .sg-article-head .sg-meta > * + *::before { content: "·"; margin-right: var(--space-4); } }
+/* The cover keeps to the text column, so both share one right edge. */
+.sg-article-layout article > .sg-figure { font-size: var(--text-base); max-width: var(--measure); }

@@ -119,6 +119,7 @@ On a near-black page a classic drop shadow is almost invisible, so depth comes f
 - **Track:** a music player card for the creative section: play button, title, BPM and key in mono, and a waveform that fills in the section colour as it plays.
 - **SectionTile:** a 48px tinted tile with an outline icon marking the section. Always next to the section's name.
 - **LinkCard, CardGrid, PostGrid, LinkGrid, PageSection:** the layout primitives pages compose: a teaser for anything that is not a post, an auto-fill grid of cards, and a headed band of the page column. Pages carry no CSS of their own.
+- **Motion:** a silent looping animation with native controls, narrow and centred. Its poster carries the same information; it starts by itself only when reduced motion is not requested.
 - **Monogram:** the AC mark.
 - **Menu:** the site header, with a skip link, the wordmark, main navigation marking the current page in the section colour, and a menu button on small screens.
 - **Typography:** `.sg-prose` styles everything Markdown produces: headings, lede, lists, links, blockquote, code and highlighted figures.
