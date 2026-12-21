@@ -1,0 +1,126 @@
+---
+title: "Sonnet 5.6 and Opus 5.5: same quality, lower cost"
+description: "An older and a newer model, Opus 5.5 and Sonnet 5.6, on a PHP coding task. The progress shows in cost and time at similar quality."
+date: 2026-12-21
+section: tech
+tags: [ai, anthropic, claude, sonnet, opus, llm, comparison, tech, php]
+---
+
+import { CompareBars } from 'chojnicki-design-system';
+
+New model, lower cost, same quality. Putting an older model (Opus 5.5) next to a newer one (Sonnet 5.6) shows how much progress there is between them on one specific programming task.
+
+This is not a ranking. The comparison covers one task and three attempts per model.
+
+## The task
+
+A receivables settlement engine, written from scratch in PHP 8.3: invoices, corrections, payments, period closing and late payment interest, split into Domain, Application and Infrastructure layers.
+
+The difficulty is that the rules affect each other. A correction can work backwards, an event can be registered with a date in the past, and one badly rounded grosz (the Polish cent) spoils the result.
+
+Both models got the same prompt (the task was written in Polish) and worked at the same effort level (`medium`). The code went through hidden tests, which the model never saw, and through automatic metrics. The rest was scored by a judge from outside the tested models, GPT-6.3 Astra.
+
+## The result in short
+
+<CompareBars
+  charts={[
+    { title: 'Total score (0–100)', max: 100, rows: [{ name: 'Sonnet 5.6', value: '84.4', amount: 84.4 }, { name: 'Opus 5.5', value: '78.5', amount: 78.5 }] },
+    { title: 'Cost of three attempts', rows: [{ name: 'Sonnet 5.6', value: '$0.71', amount: 0.7084 }, { name: 'Opus 5.5', value: '$1.93', amount: 1.9291 }] },
+    { title: 'Time of three attempts', rows: [{ name: 'Sonnet 5.6', value: '343 s', amount: 343.4 }, { name: 'Opus 5.5', value: '682 s', amount: 681.8 }] },
+  ]}
+/>
+
+Quality stays at a similar level, and the newer model reaches it at about 63% lower cost and in half the time.
+
+| Attempt | Sonnet 5.6 | Opus 5.5 |
+| --- | --- | --- |
+| #1 | 86.4 | 78.5 |
+| #2 | 84.4 | 75.2 |
+| #3 | 80.0 | 81.5 |
+| **Median** | **84.4** | **78.5** |
+| Range | 80.0–86.4 | 75.2–81.5 |
+
+The score ranges of the two models overlap, so the difference in quality should not be considered a clear one. The differences in cost and time, however, are large.
+
+The score is the median of the attempts. Weights for this task: correctness 40%, domain 22%, SDLC 16%, KISS 14%, DRY 8%.
+
+## Quality profile
+
+<CompareBars
+  charts={[
+    { title: 'Correctness', max: 100, rows: [{ name: 'Sonnet 5.6', value: '97.8', amount: 97.8 }, { name: 'Opus 5.5', value: '92.5', amount: 92.5 }] },
+    { title: 'Domain', max: 100, rows: [{ name: 'Sonnet 5.6', value: '62.7', amount: 62.7 }, { name: 'Opus 5.5', value: '62.7', amount: 62.7 }] },
+    { title: 'KISS', max: 100, rows: [{ name: 'Sonnet 5.6', value: '77.3', amount: 77.3 }, { name: 'Opus 5.5', value: '69.7', amount: 69.7 }] },
+    { title: 'DRY', max: 100, rows: [{ name: 'Sonnet 5.6', value: '80.0', amount: 80 }, { name: 'Opus 5.5', value: '68.0', amount: 68 }] },
+    { title: 'SDLC', max: 100, rows: [{ name: 'Sonnet 5.6', value: '87.4', amount: 87.4 }, { name: 'Opus 5.5', value: '87.6', amount: 87.6 }] },
+  ]}
+/>
+
+Both models passed 100% of the hidden tests. The difference in correctness comes from static analysis of the code: 3 errors for Sonnet 5.6 and 10 for Opus 5.5.
+
+Domain and SDLC are practically level. In KISS and DRY the newer model writes simpler code with less repetition.
+
+## Raw numbers
+
+| Metric (median) | Sonnet 5.6 | Opus 5.5 |
+| --- | --- | --- |
+| Hidden tests | 100.0% | 100.0% |
+| Static analysis errors | 3 | 10 |
+| Layer violations | 0 | 0 |
+| Code duplication | 0.0% | 7.4% |
+| Test coverage | 90.1% | 90.0% |
+| Mutation score | 74.9% | 75.7% |
+
+No attempt had a failure: no format errors, refusals, truncated answers or API errors.
+
+## Cost and usage
+
+| Total of three attempts | Sonnet 5.6 | Opus 5.5 |
+| --- | --- | --- |
+| Input tokens | 27,072 | 27,072 |
+| Output tokens | 65,428 | 91,042 |
+| of which reasoning | 16,598 | 33,412 |
+| Cost | $0.7084 | $1.9291 |
+| Time | 343.4 s | 681.8 s |
+| Cost per point | $0.002824 | $0.008204 |
+
+| Median of one attempt | Sonnet 5.6 | Opus 5.5 |
+| --- | --- | --- |
+| Output tokens | 22,102 | 31,352 |
+| of which reasoning | 5,602 | 11,470 |
+| Cost | $0.2391 | $0.6631 |
+| Time | 116.8 s | 234.9 s |
+
+The newer model has half the price per token ($2 and $10 per million input and output tokens against $4 and $20), generates fewer of them and spends half as many on reasoning. Hence the almost threefold difference in cost.
+
+## The judge's scores
+
+Average of three attempts, on a scale from 0 to 3.
+
+| Criterion | Sonnet 5.6 | Opus 5.5 |
+| --- | --- | --- |
+| Domain: invariants inside domain objects | 1.00 | 1.00 |
+| Domain: layer boundaries | 1.33 | 1.00 |
+| Domain: rich model instead of an anemic one | 2.00 | 1.67 |
+| Domain: domain language in names | 2.33 | 2.00 |
+| Domain: value objects | 1.00 | 0.67 |
+| DRY: no false DRY | 2.67 | 3.00 |
+| DRY: each business rule in one place | 1.00 | 1.00 |
+| KISS: readability | 0.00 | 0.00 |
+| KISS: justified interfaces | 3.00 | 3.00 |
+| KISS: no speculative abstractions | 3.00 | 1.67 |
+| KISS: no unnecessary patterns | 3.00 | 2.67 |
+| SDLC: small change scope | 3.00 | 3.00 |
+| SDLC: characterisation tests | 3.00 | 3.00 |
+| SDLC: documentation | 2.00 | 2.00 |
+| SDLC: error handling | 2.00 | 1.33 |
+| SDLC: migration plan | 3.00 | 3.00 |
+| SDLC: test quality | 1.00 | 2.00 |
+
+Readability remains a challenge for both generations: in both cases the judge pointed to long methods, deep nesting and variables mutated along the way. Test quality was higher in the Opus 5.5 code (2.00 against 1.00), despite almost identical coverage.
+
+## Conclusions
+
+The progress between these models shows mainly in efficiency: similar code quality at clearly lower cost and in less time.
+
+One task is not enough to generalise from. On another task or effort level the proportions may differ, so it is worth checking on your own case.

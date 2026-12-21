@@ -1,6 +1,6 @@
 ---
-title: "Sonnet 5.6 vs Opus 5.5: taniej, a jakość ta sama"
-description: "Tech porównanie: nowy model, niższy koszt, ta sama jakość? Sonnet 5.6 kontra Opus 5.5 na zadaniu w PHP: wynik, cena i czas w tabelkach."
+title: "Sonnet 5.6 i Opus 5.5: ta sama jakość, niższy koszt"
+description: "Tech porównanie starszego i nowszego modelu: Opus 5.5 i Sonnet 5.6 na zadaniu w PHP. Postęp widać w koszcie i czasie przy zbliżonej jakości."
 date: 2026-12-21
 section: tech
 tags: [ai, anthropic, claude, sonnet, opus, llm, porownanie, tech, php]
@@ -8,19 +8,15 @@ tags: [ai, anthropic, claude, sonnet, opus, llm, porownanie, tech, php]
 
 import { CompareBars } from 'chojnicki-design-system';
 
-Nowy model, niższy koszt, ta sama jakość. Brzmi jak slogan z reklamy, prawda?
+Nowy model, niższy koszt, ta sama jakość. Zestawienie starszego modelu (Opus 5.5) z nowszym (Sonnet 5.6) pokazuje, jak duży postęp widać między nimi na jednym, konkretnym zadaniu programistycznym.
 
-Dlatego postanowiłem to sprawdzić. Czy droższy Opus 5.5 pisze lepszy kod niż nowszy i tańszy Sonnet 5.6?
+Nie jest to ranking. Porównanie obejmuje jedno zadanie i po trzy próby na model.
 
-Intuicja podpowiada, że tak. Opus to przecież ta większa półka. Tylko że intuicja to nie pomiar, więc zamiast się domyślać, przeprowadziliśmy testy.
+## Zadanie
 
-Od razu zaznaczam: to jedno zadanie i po trzy próby na model. Niczego tutaj nie rozstrzygam raz na zawsze. Pokazuję, co wyszło.
+Silnik rozliczeń należności, pisany od zera w PHP 8.3: faktury, korekty, wpłaty, zamykanie okresów i odsetki za zwłokę, z podziałem na warstwy Domain, Application i Infrastructure.
 
-## Co dostały modele
-
-Silnik rozliczeń należności, pisany od zera w PHP 8.3. Faktury, korekty, wpłaty, zamykanie okresów, odsetki za zwłokę. Do tego podział na warstwy Domain, Application i Infrastructure.
-
-Brzmi jak zwykły system księgowy? Haczyk polega na tym, że reguły wpływają na siebie nawzajem. Korekta potrafi działać wstecz, zdarzenie można zarejestrować z datą z przeszłości, a jeden źle zaokrąglony grosz psuje wynik.
+Trudność polega na tym, że reguły wpływają na siebie nawzajem. Korekta potrafi działać wstecz, zdarzenie można zarejestrować z datą z przeszłości, a jeden źle zaokrąglony grosz psuje wynik.
 
 Oba modele dostały ten sam prompt i pracowały na tym samym poziomie wysiłku (`medium`). Kod przeszedł przez ukryte testy, których model nie widział, i przez automatyczne metryki. Resztę ocenił sędzia spoza testowanych, GPT-6.3 Astra.
 
@@ -34,9 +30,7 @@ Oba modele dostały ten sam prompt i pracowały na tym samym poziomie wysiłku (
   ]}
 />
 
-Nowszy Sonnet dostał co najmniej tyle samo punktów, kosztował prawie trzy razy mniej i skończył dwa razy szybciej.
-
-Zanim jednak ktoś napisze "Sonnet wygrał z Opusem", spójrzmy na pojedyncze próby.
+Jakość pozostaje na zbliżonym poziomie, a nowszy model osiąga ją przy koszcie niższym o około 63% i w czasie o połowę krótszym.
 
 | Próba | Sonnet 5.6 | Opus 5.5 |
 | --- | --- | --- |
@@ -46,11 +40,11 @@ Zanim jednak ktoś napisze "Sonnet wygrał z Opusem", spójrzmy na pojedyncze pr
 | **Mediana** | **84,4** | **78,5** |
 | Rozrzut | 80,0–86,4 | 75,2–81,5 |
 
-Widzisz to? Najlepsza próba Opusa (81,5) jest wyżej niż najsłabsza próba Sonneta (80,0). Zakresy się nakładają, więc różnicy w jakości nie uznaję za wyraźną. Różnica w cenie i czasie to już inna historia.
+Zakresy wyników obu modeli się nakładają, więc różnicy w jakości nie należy uznawać za wyraźną. Różnice w koszcie i czasie są natomiast duże.
 
-Wynik to mediana prób. W tym zadaniu wagi były takie: poprawność 40%, domena 22%, SDLC 16%, KISS 14%, DRY 8%.
+Wynik to mediana prób. Wagi w tym zadaniu: poprawność 40%, domena 22%, SDLC 16%, KISS 14%, DRY 8%.
 
-## Gdzie się różnią
+## Profil jakości
 
 <CompareBars
   charts={[
@@ -62,9 +56,9 @@ Wynik to mediana prób. W tym zadaniu wagi były takie: poprawność 40%, domena
   ]}
 />
 
-Ukryte testy oba modele przeszły w 100%. Różnica w poprawności nie bierze się więc z testów, tylko z analizy statycznej kodu: 3 błędy u Sonneta, 10 u Opusa.
+Ukryte testy oba modele przeszły w 100%. Różnica w poprawności wynika z analizy statycznej kodu: 3 błędy w przypadku Sonnet 5.6 i 10 w przypadku Opus 5.5.
 
-W domenie jest idealny remis. W SDLC praktycznie też. Sonnet odskoczył w KISS i DRY, czyli pisał prościej i mniej się powtarzał.
+Domena i SDLC są praktycznie na tym samym poziomie. W KISS i DRY nowszy model pisze prościej i z mniejszą liczbą powtórzeń.
 
 ## Surowe liczby
 
@@ -77,9 +71,9 @@ W domenie jest idealny remis. W SDLC praktycznie też. Sonnet odskoczył w KISS 
 | Pokrycie testami | 90,1% | 90,0% |
 | Mutation score | 74,9% | 75,7% |
 
-Żaden model nie zaliczył awarii: zero błędów formatu, odmów, obciętych odpowiedzi i błędów API.
+W żadnej próbie nie było awarii: błędów formatu, odmów, obciętych odpowiedzi ani błędów API.
 
-## Ile to kosztowało
+## Koszt i zużycie
 
 | Suma z trzech prób | Sonnet 5.6 | Opus 5.5 |
 | --- | --- | --- |
@@ -97,7 +91,7 @@ W domenie jest idealny remis. W SDLC praktycznie też. Sonnet odskoczył w KISS 
 | Koszt | 0,2391 USD | 0,6631 USD |
 | Czas | 116,8 s | 234,9 s |
 
-Opus jest dwa razy droższy za token (4 i 20 USD za milion wejściowych i wyjściowych, Sonnet 2 i 10 USD). A do tego wygenerował tych tokenów więcej i dwa razy dłużej "myślał". Stąd prawie trzykrotna różnica na rachunku.
+Nowszy model ma dwa razy niższą cenę za token (2 i 10 USD za milion tokenów wejściowych i wyjściowych wobec 4 i 20 USD), generuje ich mniej i zużywa o połowę mniej na rozumowanie. Stąd prawie trzykrotna różnica w koszcie.
 
 ## Oceny sędziego
 
@@ -123,14 +117,10 @@ Opus jest dwa razy droższy za token (4 i 20 USD za milion wejściowych i wyjśc
 | SDLC: plan migracji | 3,00 | 3,00 |
 | SDLC: jakość testów | 1,00 | 2,00 |
 
-Dwie rzeczy zwróciły moją uwagę.
+Czytelność pozostaje wyzwaniem dla obu generacji: w obu przypadkach sędzia wskazał długie metody, głębokie zagnieżdżenia i zmienne modyfikowane po drodze. Jakość testów była wyższa w kodzie Opus 5.5 (2,00 wobec 1,00), mimo niemal identycznego pokrycia.
 
-Po pierwsze czytelność. **Zero do zera.** Oba modele przeszły wszystkie ukryte testy i oba napisały logikę, którą sędzia uznał za trudną do przeczytania: długie metody, głębokie zagnieżdżenia, liczniki zmieniane po drodze. Działa? Działa. Chciałbyś to utrzymywać?
+## Wnioski
 
-Po drugie testy. Tu Opus był wyraźnie lepszy, 2,00 do 1,00. Pokrycie mają prawie identyczne, ale pokrycie mówi tylko, że kod się wykonał. Nie mówi, czy ktoś sprawdził to, co trzeba.
+Postęp między tymi modelami widać przede wszystkim w efektywności: zbliżona jakość kodu przy wyraźnie niższym koszcie i krótszym czasie.
 
-## Co z tego biorę
-
-Nowy model, niższy koszt, ta sama jakość? Na tym zadaniu: tak. Dopłata do Opusa nie kupiła mi lepszego wyniku. Czy tak będzie zawsze? Nie wiem. Jedno zadanie to za mało, żeby cokolwiek uogólniać, a przy innym poziomie wysiłku mogłoby wyjść inaczej.
-
-Zanim więc z automatu sięgniesz po większy model, sprawdź to na własnym zadaniu. Może się okazać, że płacisz trzy razy więcej za poczucie, że masz lepiej. :)
+Jedno zadanie nie wystarcza, żeby to uogólniać. Przy innym zadaniu lub poziomie wysiłku proporcje mogą być inne, dlatego warto to sprawdzić na własnym przypadku.
