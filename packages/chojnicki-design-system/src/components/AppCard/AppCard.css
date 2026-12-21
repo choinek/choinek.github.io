@@ -9,11 +9,11 @@
 .sg-app-shot-empty { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: var(--accent-tile); color: var(--accent); }
 .sg-app-shot-empty svg { width: 48px; height: 48px; }
 .sg-app-body { display: flex; flex-direction: column; flex: 1; padding: var(--space-4) var(--space-2) var(--space-2); }
-.sg-app-body h2, .sg-app-body h3 { font: 400 20px/1.35 var(--font-display); margin: var(--space-2) 0; color: var(--ink); }
+.sg-app-body h2, .sg-app-body h3 { font: 400 var(--text-lg)/1.35 var(--font-display); margin: var(--space-2) 0; color: var(--ink); }
 .sg-app-body h2 a, .sg-app-body h3 a { color: inherit; text-decoration: none; }
 .sg-app-body h2 a::after, .sg-app-body h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .sg-app-body h2 a:hover, .sg-app-body h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-.sg-app-desc { font: 400 15px/1.6 var(--font-sans); color: var(--ink-muted); margin: 0 0 var(--space-4); }
+.sg-app-desc { font: 400 var(--text-md)/1.6 var(--font-sans); color: var(--ink-muted); margin: 0 0 var(--space-4); }
 .sg-app-body .sg-meta { margin-top: auto; }
 .sg-app-card a:focus-visible { outline: none; }
 .sg-app-card a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -21,8 +21,8 @@
   .sg-app-card-lead { flex-direction: row; align-items: center; gap: var(--space-8); padding: var(--space-6); }
   .sg-app-card-lead .sg-app-shot { flex: 1.5 1 0; min-width: 0; }
   .sg-app-card-lead .sg-app-body { flex: 1 1 0; padding: 0; }
-  .sg-app-card-lead .sg-app-body h2, .sg-app-card-lead .sg-app-body h3 { font: 300 32px/1.2 var(--font-display); letter-spacing: -.01em; margin: var(--space-3) 0; }
-  .sg-app-card-lead .sg-app-desc { font-size: 17px; }
+  .sg-app-card-lead .sg-app-body h2, .sg-app-card-lead .sg-app-body h3 { font: 300 var(--text-2xl)/1.2 var(--font-display); letter-spacing: -.01em; margin: var(--space-3) 0; }
+  .sg-app-card-lead .sg-app-desc { font-size: var(--text-base); }
   .sg-app-card-lead .sg-app-body .sg-meta { margin-top: var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) { .sg-app-card { transition: none; } }

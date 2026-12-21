@@ -1,4 +1,4 @@
-.sg-article-head { max-width: 68ch; margin-bottom: var(--space-8); }
+.sg-article-head { max-width: var(--measure); margin-bottom: var(--space-8); }
 .sg-article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); }
 .sg-article-head .sg-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
 /* Layout from the Article README: article column plus a 240px column for the table of contents above ~1000px. */

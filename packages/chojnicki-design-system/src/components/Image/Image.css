@@ -1,4 +1,4 @@
 .sg-figure { margin: 0 0 var(--space-6); }
 .sg-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--surface); }
-.sg-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-2); font: 400 15px/1.5 var(--font-sans); color: var(--ink-muted); }
-.sg-figure figcaption small { font: 400 12px/1.6 var(--font-mono); color: var(--ink-muted); white-space: nowrap; }
+.sg-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-2); font: 400 var(--text-md)/1.5 var(--font-sans); color: var(--ink-muted); }
+.sg-figure figcaption small { font: 400 var(--text-xs)/1.6 var(--font-mono); color: var(--ink-muted); white-space: nowrap; }

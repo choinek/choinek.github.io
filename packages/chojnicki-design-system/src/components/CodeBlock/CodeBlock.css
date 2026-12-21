@@ -1,14 +1,14 @@
 /* CodeBlock: rules moved unchanged from bundle.css, plus the additions marked below. */
 .sg-code { max-width: 720px; margin: 0 0 var(--space-6); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-edge); overflow: hidden; }
 .sg-code-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); }
-.sg-code-head span { font: 400 12px/1.4 var(--font-mono); color: var(--ink-muted); }
-.sg-copy { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 0 var(--space-3); font: 500 13px/1 var(--font-sans); color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: var(--radius-md); cursor: pointer; }
+.sg-code-head span { font: 400 var(--text-xs)/1.4 var(--font-mono); color: var(--ink-muted); }
+.sg-copy { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 0 var(--space-3); font: 500 var(--text-sm)/1 var(--font-sans); color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: var(--radius-md); cursor: pointer; }
 .sg-copy:hover { border-color: var(--ink-muted); }
 .sg-copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sg-copy svg { width: 14px; height: 14px; }
 .sg-code pre { margin: 0; padding: var(--space-4); overflow-x: auto; }
 .sg-code pre:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.sg-code code { font: 400 14px/1.7 var(--font-mono); color: var(--ink); }
+.sg-code code { font: 400 var(--text-sm)/1.7 var(--font-mono); color: var(--ink); }
 .sg-code .k { color: var(--accent); }
 .sg-code .s { color: var(--gold-text); }
 .sg-code .c { color: var(--ink-muted); font-style: italic; }

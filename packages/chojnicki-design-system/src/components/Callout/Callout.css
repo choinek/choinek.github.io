@@ -1,16 +1,16 @@
 /* Callout: rules moved unchanged from bundle.css. */
-.sg-callout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-6); background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-edge); max-width: 68ch; margin: 0 0 var(--space-6); }
+.sg-callout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-6); background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-edge); max-width: var(--measure); margin: 0 0 var(--space-6); }
 .sg-callout .sg-tile { width: 36px; height: 36px; border-radius: var(--radius-md); }
 .sg-callout .sg-tile svg { width: 18px; height: 18px; }
-.sg-callout p { margin: 0; font: 400 15px/1.6 var(--font-sans); color: var(--ink-muted); }
-.sg-callout strong { display: block; font: 500 15px/1.5 var(--font-sans); color: var(--ink); margin-bottom: var(--space-1); }
+.sg-callout p { margin: 0; font: 400 var(--text-md)/1.6 var(--font-sans); color: var(--ink-muted); }
+.sg-callout strong { display: block; font: 500 var(--text-md)/1.5 var(--font-sans); color: var(--ink); margin-bottom: var(--space-1); }
 .sg-callout[data-kind="warning"] { --accent: var(--gold-text); --accent-fill: var(--gold); --accent-tile: var(--surface-raised); }
 .sg-callout[data-kind="disclaimer"] { --accent: var(--ink-muted); --accent-fill: var(--line-strong); --accent-tile: var(--surface-raised); }
 
 /* Added: the text column may shrink below its longest word so narrow screens never scroll sideways. */
 .sg-callout > div { min-width: 0; overflow-wrap: break-word; }
 /* Added: lists inside a callout match its paragraphs instead of the larger article text. */
-.sg-callout ul, .sg-callout ol { margin: var(--space-2) 0 0; font: 400 15px/1.6 var(--font-sans); color: var(--ink-muted); }
+.sg-callout ul, .sg-callout ol { margin: var(--space-2) 0 0; font: 400 var(--text-md)/1.6 var(--font-sans); color: var(--ink-muted); }
 
 /* On "me" pages the note (section colour) and the warning (gold) are both gold: the warning's tile gets a doubled rim as well as its own icon and title. */
 [data-section="me"] .sg-callout[data-kind="warning"] .sg-tile { box-shadow: inset 0 0 0 1px var(--accent-fill); }

@@ -3,4 +3,4 @@
 .sg-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
 .sg-gallery a:hover img { outline: 1px solid var(--accent-fill); outline-offset: 2px; }
 .sg-gallery a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.sg-gallery span { display: block; font: 400 14px/1.5 var(--font-sans); margin-top: var(--space-2); }
+.sg-gallery span { display: block; font: 400 var(--text-sm)/1.5 var(--font-sans); margin-top: var(--space-2); }

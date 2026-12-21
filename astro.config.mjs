@@ -3,6 +3,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { polishOrphans } from './src/satteri-polish.ts';
 
 export default defineConfig({
   site: 'https://adrian.chojnicki.pl',
@@ -23,6 +25,8 @@ export default defineConfig({
     sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', pl: 'pl-PL' } } }),
   ],
   markdown: {
+    // Sätteri is Astro's default processor; named here only to add our plugin. MDX inherits it.
+    processor: satteri({ mdastPlugins: [polishOrphans] }),
     shikiConfig: { theme: 'css-variables' },
   },
   // Self-hosted at build time, font-display: swap, size-matched fallbacks.

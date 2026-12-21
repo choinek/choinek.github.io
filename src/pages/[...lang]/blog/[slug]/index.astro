@@ -10,6 +10,7 @@ import Base from '../../../../layouts/Base.astro';
 import { getPosts, parseId, postAlternates, readingMinutes, type Post } from '../../../../lib/posts';
 import { SITE, type Locale } from '../../../../site';
 import { UI, formatDate } from '../../../../i18n';
+import { tie } from '../../../../typography';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -46,8 +47,8 @@ for (const h of headings) {
   <PostPage
     section={d.section}
     sectionLabel={t.sections[d.section]}
-    title={d.title}
-    lede={d.description}
+    title={tie(d.title, lang)}
+    lede={tie(d.description, lang)}
     author={`${t.by} ${SITE.author.name}`}
     date={d.date.toISOString().slice(0, 10)}
     dateLabel={formatDate(d.date, lang)}

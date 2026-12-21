@@ -14,6 +14,7 @@ const fams = t.type.families;
 const staticLines = [
   ...['spacing', 'radius'].flatMap((f) => t[f].tokens.map((x) => `  --${x.name}: ${x.value};`)),
   ...Object.entries(fams).map(([k, v]) => `  --font-${k}: ${v};`),
+  ...t.type.scale.map((x) => `  --${x.name}: ${x.value};`),
 ];
 const typeClasses = t.type.groups.flatMap((g) =>
   g.styles.map((s) => {

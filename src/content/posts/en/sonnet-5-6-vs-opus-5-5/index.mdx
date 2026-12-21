@@ -33,7 +33,7 @@ Both models got the same prompt (the task was written in Polish) and worked at t
 Quality stays at a similar level, and the newer model reaches it at about 63% lower cost and in half the time.
 
 | Attempt | Sonnet 5.6 | Opus 5.5 |
-| --- | --- | --- |
+|---|---:|---:|
 | #1 | 86.4 | 78.5 |
 | #2 | 84.4 | 75.2 |
 | #3 | 80.0 | 81.5 |
@@ -63,7 +63,7 @@ Domain and SDLC are practically level. In KISS and DRY the newer model writes si
 ## Raw numbers
 
 | Metric (median) | Sonnet 5.6 | Opus 5.5 |
-| --- | --- | --- |
+|---|---:|---:|
 | Hidden tests | 100.0% | 100.0% |
 | Static analysis errors | 3 | 10 |
 | Layer violations | 0 | 0 |
@@ -76,7 +76,7 @@ No attempt had a failure: no format errors, refusals, truncated answers or API e
 ## Cost and usage
 
 | Total of three attempts | Sonnet 5.6 | Opus 5.5 |
-| --- | --- | --- |
+|---|---:|---:|
 | Input tokens | 27,072 | 27,072 |
 | Output tokens | 65,428 | 91,042 |
 | of which reasoning | 16,598 | 33,412 |
@@ -85,7 +85,7 @@ No attempt had a failure: no format errors, refusals, truncated answers or API e
 | Cost per point | $0.002824 | $0.008204 |
 
 | Median of one attempt | Sonnet 5.6 | Opus 5.5 |
-| --- | --- | --- |
+|---|---:|---:|
 | Output tokens | 22,102 | 31,352 |
 | of which reasoning | 5,602 | 11,470 |
 | Cost | $0.2391 | $0.6631 |
@@ -98,7 +98,7 @@ The newer model has half the price per token ($2 and $10 per million input and o
 Average of three attempts, on a scale from 0 to 3.
 
 | Criterion | Sonnet 5.6 | Opus 5.5 |
-| --- | --- | --- |
+|---|---:|---:|
 | Domain: invariants inside domain objects | 1.00 | 1.00 |
 | Domain: layer boundaries | 1.33 | 1.00 |
 | Domain: rich model instead of an anemic one | 2.00 | 1.67 |

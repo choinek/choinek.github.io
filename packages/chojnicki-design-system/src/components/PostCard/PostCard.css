@@ -1,10 +1,10 @@
 .sg-card { position: relative; box-sizing: border-box; height: 100%; background: var(--surface); border-radius: var(--radius-lg); border-top: 1px solid var(--accent-fill); box-shadow: var(--shadow-edge); transition: box-shadow .2s ease; padding: var(--space-6); max-width: 560px; }
-.sg-card h2, .sg-card h3 { font: 400 20px/1.35 var(--font-display); margin: var(--space-2) 0; color: var(--ink); }
+.sg-card h2, .sg-card h3 { font: 400 var(--text-lg)/1.35 var(--font-display); margin: var(--space-2) 0; color: var(--ink); }
 .sg-card h2 a, .sg-card h3 a { color: inherit; text-decoration: none; }
 /* The title link covers the whole card, so a click anywhere on it opens the post (no JS). */
 .sg-card h2 a::after, .sg-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .sg-card h2 a:hover, .sg-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-.sg-card p { font: 400 15px/1.6 var(--font-sans); color: var(--ink-muted); margin: 0 0 var(--space-4); }
+.sg-card p:not(.sg-label) { font: 400 var(--text-md)/1.6 var(--font-sans); color: var(--ink-muted); margin: 0 0 var(--space-4); }
 .sg-card:hover, .sg-card:focus-within { box-shadow: var(--shadow-edge), var(--accent-glow); }
 .sg-card a:focus-visible { outline: none; }
 .sg-card a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }

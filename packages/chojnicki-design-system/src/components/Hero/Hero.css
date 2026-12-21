@@ -1,15 +1,15 @@
 .sg-hero { position: relative; padding: var(--space-16) var(--space-6) var(--space-12); overflow: hidden; }
 .sg-hero-inner { position: relative; max-width: 760px; }
-.sg-hero h1 { font: 300 56px/1.05 var(--font-display); letter-spacing: -.02em; color: var(--ink); margin: var(--space-4) 0 var(--space-6); }
+.sg-hero h1 { font: 300 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; color: var(--ink); margin: var(--space-4) 0 var(--space-6); }
 .sg-hero h1 em { font-style: normal; color: var(--accent); }
-.sg-hero .lede { font: 400 20px/1.6 var(--font-sans); color: var(--ink-muted); max-width: 56ch; margin: 0 0 var(--space-8); }
+.sg-hero .lede { font: 400 var(--text-lg)/1.6 var(--font-sans); color: var(--ink-muted); max-width: 56ch; margin: 0 0 var(--space-8); }
 .sg-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
 .sg-hero-bars { position: absolute; right: var(--space-6); bottom: var(--space-12); display: flex; align-items: flex-end; gap: 8px; height: 160px; }
 .sg-hero-bars i { display: block; width: 4px; background: var(--gold); border-radius: 1px; }
-@media (max-width: 860px) { .sg-hero-bars { display: none; } .sg-hero h1 { font-size: 40px; } }
+@media (max-width: 860px) { .sg-hero-bars { display: none; } }
 .sg-hero-section { padding: var(--space-12) var(--space-6) var(--space-8); border-bottom: 1px solid var(--line); }
-.sg-hero-section h1 { font: 300 40px/1.15 var(--font-display); letter-spacing: -.015em; color: var(--ink); margin: var(--space-4) 0 var(--space-3); }
-.sg-hero-section p { font: 400 17px/1.7 var(--font-sans); color: var(--ink-muted); max-width: 60ch; margin: 0; }
+.sg-hero-section h1 { font: 300 var(--text-h1)/1.15 var(--font-display); letter-spacing: -.015em; color: var(--ink); margin: var(--space-4) 0 var(--space-3); }
+.sg-hero-section p { font: 400 var(--text-base)/1.7 var(--font-sans); color: var(--ink-muted); max-width: 60ch; margin: 0; }
 .sg-hero-section .sg-meta { margin-top: var(--space-4); display: block; }
 /* Every section hero has the same height: the eyebrow row is as tall as a section tile, with or without the tile,
    and the lede keeps room for two lines. */
@@ -17,3 +17,5 @@
 .sg-hero-section .sg-hero-inner > p { min-height: 2lh; }
 .sg-hero-section .sg-hero-bars { bottom: var(--space-8); height: 72px; gap: 6px; }
 .sg-hero-section .sg-hero-bars i { background: var(--accent-fill); }
+.sg-hero :is(h1, .lede), .sg-hero-section h1 { text-wrap: balance; }
+.sg-hero-section p { text-wrap: pretty; }
