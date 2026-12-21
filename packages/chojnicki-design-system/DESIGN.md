@@ -75,10 +75,13 @@ One theme only: dark. There is no light theme, no toggle and no `prefers-color-s
 - **JetBrains Mono** (`--font-mono`) for labels, numbers and code: lines up market figures and nods to the software background.
 
 Rules:
-- **Weights:** Light (300) for headings 24px and up; Regular (400) for smaller headings and body; Medium (500) only for buttons and mono labels; form labels and choice-card titles are SemiBold (600). The wordmark is Regular (400). Never Light below 24px: thin strokes break up on a dark background.
+- **Weights:** Light (300) for headings 24px and up; Regular (400) for smaller headings and body; Medium (500) for buttons, mono labels, form labels and choice-card titles. Nothing heavier: only 300, 400 and 500 are loaded, so 600 and up would be faked by the browser. The wordmark is Regular (400). Never Light below 24px: thin strokes break up on a dark background.
 - **Eyebrows:** the `label` style, in capitals, in the section's `accent`, above headings.
 - **Figures:** the `figure` style in `gold-text` for numbers, prices and meta that should stand out.
-- **Body:** 17px, line length 60–70 characters.
+- **Body:** `--text-base` (17px); the reading column is `--measure` (56ch of Inter, about 70 characters).
+- **Scale:** every font size is a `--text-*` token from `tokens.json`, in rem so it follows the reader's browser setting: `xs` 12, `sm` 14, `md` 15, `base` 17, `lg` 20, `xl` 24, `2xl` 28. `h1` (32–40px) and `display` (40–56px) are fluid. No pixel sizes in components. 12px is for short labels only, never sentences.
+- **Line breaks:** headings and ledes use `text-wrap: balance`, paragraphs `pretty`. In Polish posts the site also ties one-letter words to the next word.
+- **Tables:** `--text-md`, tabular figures; right-align numeric columns (`---:` in Markdown).
 - **Loading:** self-host the three families as WOFF2 in production, preload at most two files, use `font-display: swap`. Google Fonts is fine for prototypes.
 
 ## Layout and spacing
@@ -100,11 +103,11 @@ On a near-black page a classic drop shadow is almost invisible, so depth comes f
 
 ## Components
 
-- **Button:** `primary` (solid `gold-solid` fill, `on-gold` text, semibold, lighter on hover, `focus` ring) at most once per view, for the thing the page is for. Everything else is the quiet link: `ink` text with a 1px `gold` underline and an arrow.
+- **Button:** `primary` (solid `gold-solid` fill, `on-gold` text, medium, lighter on hover, `focus` ring) at most once per view, for the thing the page is for. Everything else is the quiet link: `ink` text with a 1px `gold` underline and an arrow.
 - **PostCard:** a blog post teaser: mono eyebrow, Plus Jakarta Sans title, muted excerpt, mono meta line, a hairline on top. Eyebrow and hairline take the section colour. The title link covers the whole card, so a click anywhere opens the post, and cards in a grid row share one height.
 - **Hero:** home hero (name and topics eyebrow, Light 56px headline, lede, primary button and quiet link, gold signal bars) and a smaller section hero in the section colour. Every section hero has the same height, with or without the tile, for a lede of up to two lines.
 - **Search:** Pagefind static search with live results as you type; keyboard and screen-reader friendly.
-- **FormControls:** native inputs, select, textarea, checkboxes and radios, with hints, errors (icon plus text) and success messages. Labels are `gold-text` semibold with "(required)" in `ink-muted`. Controls are 44px sunken wells (`field`) with a 1px `gold-line` border that turns `gold` on hover; focus is the `focus` ring. An optional leading icon (`icon`, gold) and trailing unit (`suffix`, mono; announced only with `suffixDescribes`); the select chevron is gold. States, each with a cue besides colour: hover (gold border), focus-visible (ring), filled (ink value), disabled (dashed border), read-only (neutral border, `surface` fill), invalid (2px `danger` border, icon and message).
+- **FormControls:** native inputs, select, textarea, checkboxes and radios, with hints, errors (icon plus text) and success messages. Labels are `gold-text` medium with "(required)" in `ink-muted`. Controls are 44px sunken wells (`field`) with a 1px `gold-line` border that turns `gold` on hover; focus is the `focus` ring. An optional leading icon (`icon`, gold) and trailing unit (`suffix`, mono; announced only with `suffixDescribes`); the select chevron is gold. States, each with a cue besides colour: hover (gold border), focus-visible (ring), filled (ink value), disabled (dashed border), read-only (neutral border, `surface` fill), invalid (2px `danger` border, icon and message).
 - **RadioGroup, `variant="cards"`:** each option is a card (real radio in a label, title plus optional description). Unselected: `gold-line` border, neutral dot, `ink` title. Selected: `gold-tile` fill, 2px `gold` border drawn without layout shift, filled gold dot, `gold-text` title. Columns fit the width: three on a wide form, one on a phone.
 - **FormSection:** a numbered part of a form: hairline in `line`, mono gold number ("01", decorative), Light heading, two-column field grid that collapses to one.
 - **ContactForm:** the consultation request form, built from FormSection parts (About you, What do you need?, Details) with a solid gold submit button.
