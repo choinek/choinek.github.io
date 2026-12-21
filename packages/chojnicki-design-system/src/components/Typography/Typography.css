@@ -41,5 +41,5 @@
 .sg-prose :is(p, li) { text-wrap: pretty; }
 /* Justified running text, with hyphenation in the page's language. Not on phones: a narrow column would open gaps. */
 @media (min-width: 640px) {
-  .sg-prose > p, .sg-prose > :is(ul, ol) li { text-align: justify; hyphens: auto; }
+  .sg-prose > p:not(.lede), .sg-prose > :is(ul, ol) li { text-align: justify; hyphens: auto; }
 }
