@@ -21,7 +21,7 @@
   .sg-app-card-lead { flex-direction: row; align-items: center; gap: var(--space-8); padding: var(--space-6); }
   .sg-app-card-lead .sg-app-shot { flex: 1.5 1 0; min-width: 0; }
   .sg-app-card-lead .sg-app-body { flex: 1 1 0; padding: 0; }
-  .sg-app-card-lead .sg-app-body h2, .sg-app-card-lead .sg-app-body h3 { font: 300 var(--text-2xl)/1.2 var(--font-display); letter-spacing: -.01em; margin: var(--space-3) 0; }
+  .sg-app-card-lead .sg-app-body h2, .sg-app-card-lead .sg-app-body h3 { font: 400 var(--text-2xl)/1.2 var(--font-display); word-spacing: .08em; margin: var(--space-3) 0; }
   .sg-app-card-lead .sg-app-desc { font-size: var(--text-base); }
   .sg-app-card-lead .sg-app-body .sg-meta { margin-top: var(--space-2); }
 }

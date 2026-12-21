@@ -1,7 +1,7 @@
 /* ContactForm: the form column. Sections come from FormSection.css, fields from FormControls.css. */
 .sg-form { max-width: 720px; }
 .sg-form-head { padding-bottom: var(--space-6); }
-.sg-form-title { font: 300 var(--text-2xl)/1.25 var(--font-display); margin: var(--space-2) 0 var(--space-2); color: var(--ink); }
+.sg-form-title { font: 400 var(--text-2xl)/1.25 var(--font-display); word-spacing: .08em; margin: var(--space-2) 0 var(--space-2); color: var(--ink); }
 .sg-form-intro { margin-bottom: 0; }
 .sg-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); border-top: 1px solid var(--line); padding-top: var(--space-8); margin-bottom: var(--space-2); }
 .sg-form-privacy { margin-top: var(--space-4); }

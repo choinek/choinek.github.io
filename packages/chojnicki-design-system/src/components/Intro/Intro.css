@@ -3,7 +3,7 @@
 .sg-intro { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--gold-line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-edge); }
 .sg-intro-figure { margin: 0; width: 100%; max-width: 480px; line-height: 0; border-bottom: 1px solid var(--gold-line); }
 .sg-intro-figure img { display: block; width: 100%; height: auto; }
-.sg-intro-text { margin: 0; padding: var(--space-6); font: 300 var(--text-2xl)/1.25 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.sg-intro-text { margin: 0; padding: var(--space-6); font: 400 var(--text-2xl)/1.25 var(--font-display); color: var(--ink); text-wrap: balance; }
 @media (min-width: 720px) {
   .sg-intro { flex-direction: row; align-items: flex-end; }
   .sg-intro-figure { flex: 0 0 min(45%, 480px); border-bottom: 0; }

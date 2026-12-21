@@ -4,7 +4,8 @@
 [data-section="tech"] { --accent-glow: var(--glow-blue); --accent: var(--blue-text); --accent-fill: var(--blue); --accent-tile: var(--blue-tile); }
 [data-section="thoughts"] { --accent-glow: var(--glow-green); --accent: var(--green-text); --accent-fill: var(--green); --accent-tile: var(--green-tile); }
 [data-section="creative"] { --accent-glow: var(--glow-violet); --accent: var(--violet-text); --accent-fill: var(--violet); --accent-tile: var(--violet-tile); }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* Light text on a dark page blooms and looks heavier than it is; grayscale smoothing keeps body text at its real weight. */
 /* Cross-document page transitions with zero JS; browsers without support just navigate. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }

@@ -1,14 +1,14 @@
 .sg-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .sg-prose { font: 400 var(--text-base)/1.7 var(--font-sans); color: var(--ink); max-width: var(--measure); }
-.sg-prose h1 { font: 300 var(--text-h1)/1.15 var(--font-display); letter-spacing: -.015em; margin: var(--space-2) 0 var(--space-4); }
-.sg-prose h2 { font: 300 var(--text-2xl)/1.25 var(--font-display); letter-spacing: -.01em; margin: var(--space-12) 0 var(--space-4); }
+.sg-prose h1 { font: 400 var(--text-h1)/1.15 var(--font-display); word-spacing: .08em; margin: var(--space-2) 0 var(--space-4); }
+.sg-prose h2 { font: 400 var(--text-2xl)/1.25 var(--font-display); word-spacing: .08em; margin: var(--space-12) 0 var(--space-4); }
 .sg-prose h3 { font: 400 var(--text-lg)/1.35 var(--font-display); margin: var(--space-8) 0 var(--space-2); }
 .sg-prose p, .sg-prose ul, .sg-prose ol { margin: 0 0 var(--space-6); }
 .sg-prose li { margin-bottom: var(--space-2); }
 .sg-prose li::marker { color: var(--accent); }
 .sg-prose .lede { font-size: var(--text-lg); line-height: 1.6; color: var(--ink); }
 .sg-prose strong { font-weight: 500; color: var(--ink); }
-.sg-prose blockquote { margin: var(--space-8) 0; padding: 0; font: 300 var(--text-xl)/1.4 var(--font-display); color: var(--ink); }
+.sg-prose blockquote { margin: var(--space-8) 0; padding: 0; font: 400 var(--text-xl)/1.4 var(--font-display); color: var(--ink); }
 .sg-prose blockquote::before { content: ""; display: block; width: 48px; height: 1px; background: var(--gold); margin-bottom: var(--space-4); }
 /* Added: a quotation too long to be a pull quote reads as running text beside a gold hairline. */
 .sg-prose blockquote.sg-quote-long { font: 400 var(--text-base)/1.7 var(--font-sans); padding-left: var(--space-6); border-left: 1px solid var(--gold); }
@@ -32,12 +32,16 @@
 .sg-prose th, .sg-prose td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); min-width: 9ch; }
 .sg-prose td > p:last-child { margin-bottom: 0; }
 /* Right-aligned (numeric) columns need no minimum width, so three of them fit a phone. */
-.sg-prose :is(th, td):is([align="right"], [style*="right"]) { min-width: 0; white-space: nowrap; }
+.sg-prose :is(th, td):is([align="right"], [style*="right"]) { min-width: 0; }
+/* Values keep their unit on one line where there is room; on a phone they may wrap rather than push a column out. */
+@media (min-width: 640px) { .sg-prose td:is([align="right"], [style*="right"]) { white-space: nowrap; } }
 .sg-prose th { font-weight: 500; border-bottom-color: var(--line-strong); }
 /* Added: long words and URLs break instead of widening the page at 320px (WCAG 1.4.10). */
 .sg-prose { overflow-wrap: break-word; }
 /* Headings break into lines of similar length; paragraphs avoid a lone last word. */
-.sg-prose :is(h1, h2, h3) { text-wrap: balance; }
+/* The h1 fills its column (same right edge as the text); shorter headings break into even lines. */
+.sg-prose h1 { text-wrap: pretty; }
+.sg-prose :is(h2, h3) { text-wrap: balance; }
 .sg-prose :is(p, li) { text-wrap: pretty; }
 /* Justified running text, with hyphenation in the page's language. Not on phones: a narrow column would open gaps. */
 @media (min-width: 640px) {

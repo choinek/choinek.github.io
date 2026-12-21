@@ -36,7 +36,7 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: 'Plus Jakarta Sans',
       cssVariable: '--astro-font-display',
-      weights: [300, 400, 500],
+      weights: [400, 500],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
