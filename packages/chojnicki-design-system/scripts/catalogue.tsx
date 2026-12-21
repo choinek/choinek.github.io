@@ -19,6 +19,7 @@ import {
   CardGrid,
   Checkbox,
   CodeBlock,
+  CompareBars,
   ContactForm,
   Field,
   FieldError,
@@ -517,6 +518,18 @@ function Content() {
             </div>
           </Specimen>
         ))}
+      </Sub>
+      <Sub title="Comparison">
+        <Specimen name="CompareBars" note="tech section" wide>
+          <div data-section="tech">
+            <CompareBars
+              charts={[
+                { title: 'Score (0–100)', max: 100, rows: [{ name: 'model-a', value: '84.4', amount: 84.4 }, { name: 'model-b', value: '78.5', amount: 78.5 }] },
+                { title: 'Cost', rows: [{ name: 'model-a', value: '0.71 USD', amount: 0.71 }, { name: 'model-b', value: '1.93 USD', amount: 1.93 }] },
+              ]}
+            />
+          </div>
+        </Specimen>
       </Sub>
       <Sub title="Code">
         <Specimen name="CodeBlock" note="me section" wide>

@@ -26,6 +26,7 @@ export * from './components/SectionTile/index.js';
 export * from './components/Image/index.js';
 export * from './components/Gallery/index.js';
 export * from './components/Callout/index.js';
+export * from './components/CompareBars/index.js';
 export * from './components/CodeBlock/index.js';
 export * from './components/Tags/index.js';
 export * from './components/Tooltip/index.js';

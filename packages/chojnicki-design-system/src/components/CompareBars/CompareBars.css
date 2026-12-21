@@ -1,0 +1,13 @@
+/* CompareBars: two or more values side by side as labelled bars. */
+.sg-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); max-width: 68ch; margin: 0 0 var(--space-6); }
+.sg-compare figure { margin: 0; min-width: 0; padding: var(--space-4) var(--space-6); background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-edge); }
+.sg-compare figcaption { font: 500 15px/1.5 var(--font-sans); color: var(--ink); margin-bottom: var(--space-3); }
+.sg-compare dl, .sg-compare dd { margin: 0; }
+/* Name left, value right, the bar under both. */
+.sg-compare dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); margin-bottom: var(--space-3); font: 400 14px/1.5 var(--font-mono); }
+.sg-compare dl > div:last-child { margin-bottom: 0; }
+.sg-compare dt { color: var(--ink-muted); }
+.sg-compare dd { display: contents; color: var(--ink); }
+.sg-compare-track { grid-column: 1 / -1; display: block; height: 8px; margin-top: var(--space-1); background: var(--surface-raised); border-radius: var(--radius-sm); }
+.sg-compare-track span { display: block; height: 100%; border-radius: var(--radius-sm); background: var(--line-strong); }
+.sg-compare dl > div:first-child .sg-compare-track span { background: var(--accent); }

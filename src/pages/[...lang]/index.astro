@@ -18,8 +18,8 @@ const copy = {
   pl: { title: 'Znajdź sygnał w szumie.', lede: 'Prywatne systemy AI, muzyka, rynki i projektowanie życia, zapisywane na bieżąco.', description: 'Adrian Chojnicki buduje prywatne, lokalne systemy AI i pisze o AI, muzyce, rynkach i projektowaniu życia.' },
 }[lang];
 const intro = {
-  en: { statement: "I'm Adrian Chojnicki and I like to create.", alt: 'Adrian Chojnicki laughing, wearing glasses with orange lenses' },
-  pl: { statement: 'Nazywam się Adrian Chojnicki i lubię tworzyć.', alt: 'Adrian Chojnicki, roześmiany, w okularach z pomarańczowymi szkłami' },
+  en: { statement: "I'm Adrian Chojnicki and I like to create.", alt: 'Adrian Chojnicki at a restaurant table, smirking at a fish head held in one hand' },
+  pl: { statement: 'Nazywam się Adrian Chojnicki i lubię tworzyć.', alt: 'Adrian Chojnicki przy stole w restauracji, z uśmieszkiem patrzy na trzymaną w dłoni rybią głowę' },
 }[lang];
 const photo = await getImage({ src: portrait, widths: [480, 960], format: 'webp' });
 const posts = (await getPosts(lang)).slice(0, 6);

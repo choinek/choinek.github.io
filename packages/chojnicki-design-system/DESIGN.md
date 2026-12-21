@@ -110,6 +110,7 @@ On a near-black page a classic drop shadow is almost invisible, so depth comes f
 - **ContactForm:** the consultation request form, built from FormSection parts (About you, What do you need?, Details) with a solid gold submit button.
 - **Newsletter:** an email signup with an honest promise and double opt-in.
 - **Callout:** note (section colour), warning (gold; a doubled tile rim on "me" pages) and disclaimer (neutral; required on investing posts).
+- **CompareBars:** small horizontal bar charts for comparing two or more values; the first row in the section colour, the rest neutral, every value written out.
 - **CodeBlock:** file name, language and a copy button; syntax colours from the tokens.
 - **Tags:** topic links and filter chips with a visible pressed state.
 - **Track:** a music player card for the creative section: play button, title, BPM and key in mono, and a waveform that fills in the section colour as it plays.
