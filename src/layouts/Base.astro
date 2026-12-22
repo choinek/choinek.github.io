@@ -42,7 +42,7 @@ const languages = SITE.locales.map((l) => ({
     <Font cssVariable="--astro-font-display" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--astro-font-mono" />
     <Seo {...seo} />
-    <Analytics contentGroup={seo.article && 'blog_post'} />
+    <Analytics />
   </head>
   <body data-section={section}>
     <Menu brand={SITE.name} homeHref={`${prefix}/`} items={items} skipLabel={t.skip} menuLabel={t.menu} navLabel={t.nav} />

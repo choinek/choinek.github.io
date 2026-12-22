@@ -1,24 +1,19 @@
 ---
 // Google Analytics 4 (Google tag). Runs on the production host only, so dev, previews and `make check` send nothing.
-// Events: the automatic page_view (article pages also carry content_group "blog_post") and "app_click" for any link
-// that leads to one of the apps.
+// The snippet is the one Google shows for this tag. Loaded through gtm.js the tag configures itself and ignores
+// gtag('config') parameters, so there are none; blog posts are told apart by their /blog/ path.
+// Events: the automatic page_view, and "app_click" for any link that leads to one of the apps.
 import { getCollection } from 'astro:content';
 import { SITE } from '../site';
 
-interface Props {
-  contentGroup?: string | undefined;
-}
-
-const { contentGroup } = Astro.props;
 const appHosts = [...new Set((await getCollection('apps')).map((a) => new URL(a.data.url).host))];
-const config = { id: SITE.analyticsId, host: new URL(SITE.url).hostname, appHosts, contentGroup: contentGroup ?? null };
+const config = { id: SITE.analyticsId, host: new URL(SITE.url).hostname, appHosts };
 ---
 <script is:inline define:vars={config}>
   if (location.hostname === host) {
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', id, contentGroup ? { content_group: contentGroup } : {});
 
     const tag = document.createElement('script');
     tag.async = true;
