@@ -130,6 +130,7 @@ On a near-black page a classic drop shadow is almost invisible, so depth comes f
 - **TableOfContents:** a numbered "On this page" list; the current section is marked with `aria-current`.
 - **Tooltip:** a plain-text explanation for jargon, shown on hover and focus and closed with Escape.
 - **Sidebar:** author block, section links with tiles, one call to action.
+- **CookieConsent:** a consent question stuck to the bottom of the window. Accept and reject are the same quiet style; neither is pushed. The footer links back to it.
 - **Footer:** brand line, three link columns, and fine print with the "not financial advice" line.
 
 Layout rule: hairlines and space separate things, not boxes. Only cards and code blocks get a `surface` background.

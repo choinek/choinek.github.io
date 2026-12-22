@@ -1,7 +1,7 @@
 ---
 // The one page shell: <head>, header, <main>, footer. Every page uses it.
 import { Font } from 'astro:assets';
-import { Menu, Footer, type Section } from 'chojnicki-design-system';
+import { Menu, Footer, CookieConsent, type Section } from 'chojnicki-design-system';
 import 'chojnicki-design-system/styles.css';
 import '../styles/site.css';
 import Analytics from '../components/Analytics.astro';
@@ -56,14 +56,17 @@ const languages = SITE.locales.map((l) => ({
       columns={[
         { title: t.blog, links: [{ label: t.allPosts, href: `${prefix}/blog/` }, { label: 'RSS', href: '/rss.xml' }] },
         { title: t.language, links: languages },
-        { title: t.about, links: [{ label: 'GitHub', href: 'https://github.com/choinek' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adrian-chojnicki/' }] },
+        { title: t.about, links: [{ label: 'GitHub', href: 'https://github.com/choinek' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adrian-chojnicki/' }, { label: t.consent.settings, href: '#cookie-consent' }] },
       ]}
       copyright={`© ${new Date().getFullYear()} ${SITE.name}`}
       note={t.footerNote}
     />
+    <CookieConsent title={t.consent.title} text={t.consent.text} acceptLabel={t.consent.accept} rejectLabel={t.consent.reject} />
     <script>
       import { init } from 'chojnicki-design-system/behaviors/menu';
+      import { init as initConsent } from 'chojnicki-design-system/behaviors/consent';
       init();
+      initConsent();
     </script>
   </body>
 </html>

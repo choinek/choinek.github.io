@@ -44,7 +44,7 @@ Package manager is pnpm only. Never use npm, npx or yarn (use `pnpm exec` / `pnp
   - Underlined links in text. Meaningful alt text (`alt=""` only for decoration).
   - Everything works without JS.
   - Mark purely decorative text `aria-hidden` plus `data-a11y-decorative`; nothing else may be exempted from the checks.
-- **JavaScript:** none on content pages unless the content needs it. Never add `client:*` directives. The one site-wide exception is Google Analytics (`src/components/Analytics.astro`), which loads the Google tag on the production host only. Behaviours are small progressive-enhancement modules (`packages/chojnicki-design-system/src/behaviors/`).
+- **JavaScript:** none on content pages unless the content needs it. Never add `client:*` directives. The one site-wide exception is Google Analytics (`src/components/Analytics.astro`), which loads the Google tag on the production host only and only after consent (`CookieConsent`). Behaviours are small progressive-enhancement modules (`packages/chojnicki-design-system/src/behaviors/`).
 - **SEO:** every page goes through `Base.astro` with a unique title and description. Keep the sitemap, RSS, `robots.txt` and `llms.txt` working.
 - **Images:** local files only, through Astro's image pipeline (Markdown images, or `<Picture>` from `astro:assets`). Never raw `<img>` for content images.
 - **No page-level CSS:** pages and layouts only compose components from `chojnicki-design-system`; a new visual rule becomes a component or layout primitive in the package (the only exception is `src/styles/site.css`, which wires Astro's font variables). Article-specific diagram stylesheets live beside their component and use tokens only.

@@ -7,6 +7,7 @@ export { SECTIONS, SECTION_ORDER, type SectionMeta } from './lib/sections.js';
 export { icons, iconNames, type IconName, type IconNode } from './icons/index.js';
 export * from './components/Icon/index.js';
 export * from './components/Button/index.js';
+export * from './components/CookieConsent/index.js';
 export * from './components/Menu/index.js';
 export * from './components/Monogram/index.js';
 export * from './components/Motion/index.js';

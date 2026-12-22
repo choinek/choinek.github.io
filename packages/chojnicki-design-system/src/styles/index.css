@@ -3,6 +3,7 @@
 @import './base.css';
 @import './shared.css';
 @import '../components/Button/Button.css';
+@import '../components/CookieConsent/CookieConsent.css';
 @import '../components/Menu/Menu.css';
 @import '../components/Monogram/Monogram.css';
 @import '../components/Motion/Motion.css';

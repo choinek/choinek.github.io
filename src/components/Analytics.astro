@@ -1,5 +1,6 @@
 ---
-// Google Analytics 4 (Google tag). Runs on the production host only, so dev, previews and `make check` send nothing.
+// Google Analytics 4 (Google tag). Runs on the production host only, so dev, previews and `make check` send nothing,
+// and only after the visitor accepts in <CookieConsent>: before that nothing is requested from Google.
 // The snippet is the one Google shows for this tag. Loaded through gtm.js the tag configures itself and ignores
 // gtag('config') parameters, so there are none; blog posts are told apart by their /blog/ path.
 // Events: the automatic page_view, and "app_click" for any link that leads to one of the apps.
@@ -11,22 +12,45 @@ const config = { id: SITE.analyticsId, host: new URL(SITE.url).hostname, appHost
 ---
 <script is:inline define:vars={config}>
   if (location.hostname === host) {
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag('js', new Date());
+    let loaded = false;
 
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
-    document.head.append(tag);
+    const load = () => {
+      window[`ga-disable-${id}`] = false;
+      if (loaded) return;
+      loaded = true;
 
-    const onClick = (event) => {
-      const link = event.target.closest?.('a[href]');
-      // auxclick also fires for the right button, which only opens the context menu.
-      if (!link || event.button > 1 || !appHosts.includes(link.host)) return;
-      gtag('event', 'app_click', { app_host: link.host, link_url: link.href });
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
+      document.head.append(tag);
+
+      const onClick = (event) => {
+        const link = event.target.closest?.('a[href]');
+        // auxclick also fires for the right button, which only opens the context menu.
+        if (!link || event.button > 1 || !appHosts.includes(link.host)) return;
+        gtag('event', 'app_click', { app_host: link.host, link_url: link.href });
+      };
+      document.addEventListener('click', onClick);
+      document.addEventListener('auxclick', onClick);
     };
-    document.addEventListener('click', onClick);
-    document.addEventListener('auxclick', onClick);
+
+    // Withdrawn consent: stop sending and remove the Analytics cookies, whichever domain level they were set on.
+    const unload = () => {
+      window[`ga-disable-${id}`] = true;
+      const domains = ['', `; domain=${host}`, `; domain=.${host.split('.').slice(-2).join('.')}`];
+      for (const name of document.cookie.split('; ').map((c) => c.split('=')[0])) {
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          for (const domain of domains) document.cookie = `${name}=; max-age=0; path=/${domain}`;
+        }
+      }
+    };
+
+    // Key and event name: see chojnicki-design-system/behaviors/consent.
+    try { if (localStorage.getItem('sg-consent') === 'granted') load(); } catch {}
+    document.addEventListener('sg:consent', (event) => (event.detail === 'granted' ? load() : unload()));
   }
 </script>

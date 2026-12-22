@@ -1,0 +1,9 @@
+.sg-consent { position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-8); padding: var(--space-4) var(--space-6); background: var(--surface-raised); border-top: 1px solid var(--gold); box-shadow: var(--shadow-raised); }
+.sg-consent[hidden] { display: none; }
+.sg-consent h2 { font: 500 var(--text-xs)/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 var(--space-2); }
+.sg-consent p { font: 400 var(--text-md)/1.6 var(--font-sans); color: var(--ink); margin: 0; max-width: var(--measure); }
+.sg-consent-actions { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.sg-consent-actions button { min-height: 44px; }
+.sg-consent:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* Keeps a focused element from ending up underneath the banner. */
+html:has(.sg-consent:not([hidden])) { scroll-padding-bottom: 14rem; }

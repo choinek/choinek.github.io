@@ -21,6 +21,7 @@ import {
   CodeBlock,
   CompareBars,
   ContactForm,
+  CookieConsent,
   Field,
   FieldError,
   FieldHint,
@@ -311,6 +312,13 @@ function Navigation() {
         <Specimen name="Menu" note="current page underlined" wide>
           <div className="cat-frame">
             <Menu brand="Adrian Chojnicki" items={items} skipLabel="Skip to content" skipTarget="#main" listId="cat-menu" />
+          </div>
+        </Specimen>
+      </Sub>
+      <Sub title="CookieConsent">
+        <Specimen name="CookieConsent" note="stuck to the bottom of the window" wide>
+          <div className="cat-frame">
+            <CookieConsent id="cat-consent" open title="Cookies" text="I use Google Analytics to see which posts and apps get opened. It stores cookies only if you accept." acceptLabel="Accept" rejectLabel="Reject" />
           </div>
         </Specimen>
       </Sub>
