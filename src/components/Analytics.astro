@@ -22,7 +22,7 @@ const config = { id: SITE.analyticsId, host: new URL(SITE.url).hostname, appHost
 
     const tag = document.createElement('script');
     tag.async = true;
-    tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    tag.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
     document.head.append(tag);
 
     const onClick = (event) => {
