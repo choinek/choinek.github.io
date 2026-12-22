@@ -3,6 +3,8 @@ export const SITE = {
   url: 'https://adrian.chojnicki.pl',
   name: 'Adrian Chojnicki',
   tagline: 'Find the signal in the noise.',
+  /** Google Analytics 4 measurement ID. */
+  analyticsId: 'G-9GVB6MZHRJ',
   author: {
     name: 'Adrian Chojnicki',
     url: 'https://adrian.chojnicki.pl/',
